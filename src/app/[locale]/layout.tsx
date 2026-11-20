@@ -1,9 +1,10 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import { Bricolage_Grotesque, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { getDictionary } from "@/content/dictionary";
-import { isLocale, locales, person } from "@/content/profile";
+import { themeScript } from "@/lib/theme";
+import { isLocale, locales, person, siteUrl } from "@/content/profile";
 import "../globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -29,16 +30,11 @@ const jetbrains = JetBrains_Mono({
 
 type Params = Promise<{ locale: string }>;
 
-// Set NEXT_PUBLIC_SITE_URL in production to get canonical and hreflang links.
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
-
 export const dynamicParams = false;
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
-
-export const viewport: Viewport = { themeColor: "#f1eee6" };
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params;
@@ -49,14 +45,23 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     title: meta.title,
     description: meta.description,
     authors: [{ name: person.name }],
-    openGraph: { type: "profile", title: meta.title, description: meta.description, locale },
-    ...(siteUrl && {
-      metadataBase: new URL(siteUrl),
-      alternates: {
-        canonical: `/${locale}`,
-        languages: Object.fromEntries(locales.map((code) => [code, `/${code}`])),
+    metadataBase: new URL(siteUrl),
+    alternates: {
+      canonical: `/${locale}`,
+      languages: {
+        ...Object.fromEntries(locales.map((code) => [code, `/${code}`])),
+        "x-default": "/en",
       },
-    }),
+    },
+    openGraph: {
+      type: "profile",
+      title: meta.title,
+      description: meta.description,
+      url: `/${locale}`,
+      siteName: person.name,
+      locale: locale === "tr" ? "tr_TR" : "en_US",
+    },
+    twitter: { card: "summary_large_image", title: meta.title, description: meta.description },
   };
 }
 
@@ -65,12 +70,14 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   if (!isLocale(locale)) notFound();
 
   return (
-    <html lang={locale} className={`${bricolage.variable} ${instrument.variable} ${jetbrains.variable}`}>
+    // The theme script sets data-theme before React hydrates, hence suppressHydrationWarning.
+    <html
+      lang={locale}
+      suppressHydrationWarning
+      className={`${bricolage.variable} ${instrument.variable} ${jetbrains.variable}`}
+    >
       <head>
-        {/* Scroll reveals need JS; without it, show everything in its final state. */}
-        <noscript>
-          <style>{`.reveal-line{opacity:1;transform:none}.bar{transform:none}`}</style>
-        </noscript>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>{children}</body>
     </html>

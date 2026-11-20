@@ -1,46 +1,77 @@
 @import "tailwindcss";
 
+/* Light theme. The dark theme below overrides the same tokens. */
 @theme {
-  --color-paper: #f1eee6;
-  --color-paper-2: #e4dfd2;
-  --color-ink: #121210;
-  --color-ink-2: #1f1f1b;
-  --color-mute: #5a574f;
-  --color-dim: #a8a497;
-  --color-signal: #ff4a1c;
-  --color-minus: #a8240a;
+  --color-paper: #f6f4ee;
+  --color-surface: #ebe7db;
+  --color-ink: #1a1a17;
+  --color-mute: #6b685f;
+  --color-rule: #d9d4c7;
+  --color-signal: #e0431a;
+  /* Accent dark enough for small text on paper */
+  --color-accent: #b0330f;
   --color-plus: #1b6e45;
-  --color-plus-bright: #63d6a0;
 
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #131311;
+  --color-surface: #1e1e1b;
+  --color-ink: #ece9e0;
+  --color-mute: #9a968a;
+  --color-rule: #2e2d28;
+  --color-signal: #ff5a2b;
+  --color-accent: #ff8f6b;
+  --color-plus: #63d6a0;
+}
+
 @layer base {
   html {
+    background: var(--color-paper);
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background: var(--color-paper);
     color: var(--color-ink);
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
+  /* A faint dot grid that fades out away from the top-left corner. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(var(--color-rule) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(ellipse 70% 80% at 15% 10%, #000 20%, transparent 75%);
+  }
+
   ::selection {
     background: var(--color-signal);
-    color: var(--color-ink);
+    color: var(--color-paper);
   }
 
   :focus-visible {
-    outline: 2px solid currentColor;
+    outline: 2px solid var(--color-signal);
     outline-offset: 3px;
+    border-radius: 2px;
   }
 
   ins {
@@ -48,192 +79,83 @@
   }
 }
 
-/* Condensed cut of the display face */
+/* Condensed cut of the display face, for the name. */
 .display {
-  font-family: var(--font-display);
   font-stretch: 78%;
   letter-spacing: -0.035em;
 }
 
-/* ---------- Hero: "hydration" ---------- */
+/* The one emphasised word in the tagline. */
+.mark {
+  background: linear-gradient(var(--color-signal), var(--color-signal)) no-repeat 0 92% / 100% 0.09em;
+  padding-bottom: 0.04em;
+}
 
-.word {
+/* Text links: a quiet underline that turns to the accent on hover. */
+.link {
+  text-decoration: underline;
+  text-decoration-color: var(--color-rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.24s;
+}
+
+.link:hover,
+.link:focus-visible {
+  text-decoration-color: var(--color-signal);
+}
+
+.arrow {
   display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  padding: 0 0.04em 0.16em;
-  margin: 0 -0.04em -0.16em;
+  color: var(--color-mute);
+  transition:
+    transform 0.25s var(--ease-out-soft),
+    color 0.25s;
 }
 
-.word > span {
-  display: inline-block;
-  animation: rise 0.9s var(--ease-out-soft) both;
-  animation-delay: calc(480ms + var(--i) * 70ms);
-}
-
-.word em {
-  background: linear-gradient(var(--color-signal), var(--color-signal)) no-repeat 0 86% / 100% 0.12em;
-}
-
-.status {
-  display: inline-grid;
-}
-
-.status > * {
-  grid-area: 1 / 1;
-}
-
-.status-server {
-  animation: leave 0.3s ease-in 0.45s both;
-}
-
-.status-hydrated {
-  animation: enter 0.35s var(--ease-out-soft) 0.7s both;
-}
-
-.fade-up {
-  animation: enter 0.7s var(--ease-out-soft) both;
-  animation-delay: calc(900ms + var(--i, 0) * 90ms);
-}
-
-/* ---------- Scroll reveals ---------- */
-
-.reveal-line {
-  opacity: 0;
-  transform: translateY(6px);
-}
-
-[data-inview="true"] .reveal-line {
-  animation: enter 0.4s var(--ease-out-soft) both;
-  animation-delay: calc(var(--i, 0) * 75ms);
-}
-
-/* ---------- Waterfall ---------- */
-
-.track {
-  position: relative;
-  height: 1.5rem;
-  background-image: linear-gradient(to right, rgb(241 238 230 / 0.1) 1px, transparent 1px);
-  background-size: calc(100% / var(--years)) 100%;
-}
-
-.bar {
-  position: absolute;
-  top: 50%;
-  height: 10px;
-  margin-top: -5px;
-  min-width: 4px;
-  transform: scaleX(0);
-  transform-origin: left;
-  background: var(--color-paper);
-  transition: background-color 0.2s;
-}
-
-[data-inview="true"] .bar {
-  animation: grow 0.8s var(--ease-out-soft) both;
-  animation-delay: calc(200ms + var(--i) * 120ms);
-}
-
-.bar[data-kind="edu"] {
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--color-dim) 0 2px,
-    transparent 2px 5px
-  );
-  outline: 1px solid var(--color-dim);
-  outline-offset: -1px;
-}
-
-[aria-selected="true"] .bar[data-kind="work"] {
-  background: var(--color-signal);
-}
-
-[aria-selected="true"] .bar[data-kind="edu"] {
-  outline-color: var(--color-signal);
-}
-
-.bar[data-pending="true"]::after {
-  content: "";
-  position: absolute;
-  right: -3px;
-  top: 50%;
-  width: 6px;
-  height: 6px;
-  margin-top: -3px;
-  border-radius: 50%;
-  background: currentColor;
+a:hover .arrow,
+a:focus-visible .arrow {
   color: var(--color-signal);
-  animation: ping 1.8s ease-out infinite;
-}
-
-.panel-in {
-  animation: enter 0.35s var(--ease-out-soft) both;
-}
-
-.blink {
-  animation: blink 1.2s steps(2, jump-none) infinite;
-}
-
-/* ---------- Links ---------- */
-
-.big-link .arrow {
-  display: inline-block;
-  transition: transform 0.3s var(--ease-out-soft);
-}
-
-.big-link:hover .arrow,
-.big-link:focus-visible .arrow {
   transform: translate(0.12em, -0.12em);
 }
 
-/* ---------- Keyframes ---------- */
-
-@keyframes rise {
-  from {
-    transform: translateY(115%);
-  }
+/* Dotted leader between a label and its value: "name ...... status" */
+.leader {
+  flex: 1;
+  min-width: 1.5rem;
+  border-bottom: 1px dotted var(--color-rule);
+  transform: translateY(-0.3em);
 }
 
-@keyframes enter {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+/* Section nav: a line that grows for the section in view. */
+.nav-line {
+  height: 1px;
+  width: 2rem;
+  background: var(--color-mute);
+  transition:
+    width 0.3s var(--ease-out-soft),
+    background-color 0.3s;
 }
 
-@keyframes leave {
-  to {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
+.nav-link:hover .nav-line,
+.nav-link:focus-visible .nav-line,
+.nav-link[aria-current="true"] .nav-line {
+  width: 4rem;
+  background: var(--color-signal);
 }
 
-@keyframes grow {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
+/* Theme toggle: the two icons swap with a small turn. */
+.theme-icon {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.3s,
+    transform 0.4s var(--ease-out-soft);
 }
 
-@keyframes ping {
-  0% {
-    box-shadow: 0 0 0 0 rgb(255 74 28 / 0.7);
-  }
-  100% {
-    box-shadow: 0 0 0 9px rgb(255 74 28 / 0);
-  }
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0.25;
-  }
+:root[data-theme="dark"] .theme-icon-moon,
+:root:not([data-theme="dark"]) .theme-icon-sun {
+  opacity: 0;
+  transform: rotate(-60deg) scale(0.6);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -246,7 +168,6 @@
   *::after {
     animation-duration: 0.01ms !important;
     animation-delay: 0s !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

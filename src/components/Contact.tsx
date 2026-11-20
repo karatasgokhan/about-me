@@ -1,49 +1,43 @@
 import type { Dictionary } from "@/content/dictionary";
 import { person } from "@/content/profile";
+import { Section } from "./Section";
 
 export function Contact({ year, t }: { year: number; t: Dictionary["contact"] }) {
   const { email, linkedin, github } = person.links;
   const links = [
-    { label: t.email, href: email && `mailto:${email}`, detail: email },
-    { label: "LinkedIn", href: linkedin, detail: "in/gökhan-karataş" },
-    { label: "GitHub", href: github, detail: github.replace("https://github.com/", "@") },
+    { label: "LinkedIn", href: linkedin },
+    { label: "GitHub", href: github },
   ].filter((link) => link.href);
 
   return (
-    <footer className="bg-signal px-5 pb-6 pt-16 text-ink sm:px-8 lg:pt-24">
-      <section aria-labelledby="contact-title">
-        <p className="font-mono text-xs uppercase tracking-wider">
-          {t.kicker} <span aria-hidden="true">· HTTP/1.1 200 OK</span>
-        </p>
-        <h2
-          id="contact-title"
-          className="display mt-4 text-[clamp(2rem,6vw,4.5rem)] font-bold leading-[0.95]"
-        >
-          {t.heading}
-        </h2>
-        <p className="mt-4 max-w-[40ch] text-lg leading-snug">{t.body}</p>
-
-        <ul className="mt-12 border-t border-ink">
+    <footer className="mt-20 lg:mt-28">
+      <Section id="contact" heading={t.heading}>
+        <p>{t.body}</p>
+        {email && (
+          <p className="mt-4">
+            <a
+              href={`mailto:${email}`}
+              className="link break-all font-serif text-2xl italic sm:text-[1.75rem]"
+            >
+              {email}
+            </a>
+          </p>
+        )}
+        <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[0.9375rem]">
           {links.map((link) => (
-            <li key={link.label} className="border-b border-ink">
-              <a
-                href={link.href}
-                className="big-link flex flex-wrap items-baseline justify-between gap-x-6 py-4 lg:py-5"
-              >
-                <span className="display text-[clamp(2.5rem,9vw,7rem)] font-extrabold leading-none">
-                  {link.label}{" "}
-                  <span aria-hidden="true" className="arrow font-normal">
-                    ↗
-                  </span>
+            <li key={link.label}>
+              <a href={link.href} className="link">
+                {link.label}{" "}
+                <span aria-hidden="true" className="arrow">
+                  ↗
                 </span>
-                <span className="break-all font-mono text-xs sm:text-sm">{link.detail}</span>
               </a>
             </li>
           ))}
         </ul>
-      </section>
+      </Section>
 
-      <p className="mt-16 flex flex-col justify-between gap-2 font-mono text-xs sm:flex-row">
+      <p className="mt-20 flex flex-wrap justify-between gap-x-6 gap-y-1 border-t border-rule pt-5 font-mono text-xs text-mute">
         <span>
           © {year} {person.name}
         </span>

@@ -1,61 +1,53 @@
 import type { EntryId, Locale } from "./profile";
+import type { ProjectStatus } from "./projects";
 
 type EntryCopy = {
-  /** Shown as the "request name" in the chart */
-  name: string;
   org: string;
   role: string;
-  type: string;
   summary: string;
-};
-
-type Suite = {
-  file: string;
-  /** A suite that is still running rather than passed */
-  running?: boolean;
-  tests: { title: string; where: string }[];
 };
 
 export type Dictionary = {
   meta: { title: string; description: string };
   skip: string;
   masthead: { role: string; place: string; language: string };
-  hero: {
-    statusServer: string;
-    statusHydrated: string;
-    /** Words of the headline; wrap a word in *asterisks* to emphasise it. */
-    headline: string[];
+  nav: string;
+  theme: { toLight: string; toDark: string };
+  intro: {
+    /** One line, set in the serif italic. Wrap one word in *asterisks* to underline it. */
+    tagline: string;
+  };
+  about: {
+    heading: string;
     /** {years} is replaced with whole years since the first job. */
-    intro: string;
+    body: string;
+    /** A short personal note under the intro. */
+    personal: string;
     diffTitle: string;
     diff: { before: string; after: string }[];
     removed: string;
     added: string;
-    facts: string[];
   };
   career: {
-    kicker: string;
     heading: string;
-    hint: string;
-    listLabel: string;
-    columns: { name: string; status: string; type: string; time: string };
     ongoing: string;
-    pending: string;
-    labels: { role: string; org: string; period: string; stack: string };
     more: string;
     entries: Record<EntryId, EntryCopy>;
   };
-  skills: {
-    kicker: string;
+  projects: {
     heading: string;
-    body: string;
-    suites: Suite[];
-    pass: string;
-    runs: string;
-    summary: { tests: string; passed: string; running: string; time: string; years: string };
+    status: Record<ProjectStatus, string>;
+    /** Shown instead of links while a project is private */
+    privateNote: string;
+    source: string;
+    live: string;
+  };
+  skills: {
+    heading: string;
+    /** What I have done on a real product, and where. */
+    items: { title: string; where: string }[];
   };
   contact: {
-    kicker: string;
     heading: string;
     body: string;
     email: string;
@@ -71,13 +63,14 @@ const en: Dictionary = {
   },
   skip: "Skip to content",
   masthead: { role: "Software Developer", place: "Türkiye", language: "Language" },
-  hero: {
-    statusServer: "server-rendered HTML",
-    statusHydrated: "hydrated",
-    headline: ["I", "make", "frontends", "*faster*,", "and", "harder", "to", "break."],
-    intro:
-      "Software developer, {years} years in. Frontend first, with NestJS on the backend when a product needs the whole stack. I started on agency sites, built customs software at ATEZ, and now work on Vodafone's web products through Kafein, where I worked on moving a major app from Angular to React.",
-    diffTitle: "how I leave a codebase",
+  nav: "Sections",
+  theme: { toLight: "Switch to light theme", toDark: "Switch to dark theme" },
+  intro: { tagline: "I make frontends *faster*, and harder to break." },
+  about: {
+    heading: "About",
+    body: "Software developer, {years} years in. Frontend first, with NestJS on the backend when a product needs the whole stack. I started on agency sites, moved on to internal software for customs and logistics, and now work on large-scale web products in telecom, where I was part of the team that moved a major app from Angular to React.",
+    personal: "I like to stay current, I still find the software world fascinating, and I enjoy meeting the people in it.",
+    diffTitle: "How I leave a codebase",
     diff: [
       { before: "Angular", after: "React" },
       { before: "client-side rendering", after: "Next.js with SSR" },
@@ -86,114 +79,71 @@ const en: Dictionary = {
     ],
     removed: "Removed:",
     added: "Added:",
-    facts: ["{years} years of frontend", "3 teams", "MSc Computer Engineering"],
   },
   career: {
-    kicker: "01 / Career",
-    heading: "The whole career, as a network waterfall.",
-    hint: "Select a request to inspect it.",
-    listLabel: "Career and education timeline",
-    columns: { name: "Name", status: "Status", type: "Type", time: "Time" },
+    heading: "Experience",
     ongoing: "now",
-    pending: "pending",
-    labels: { role: "role", org: "at", period: "period", stack: "stack" },
     more: "Full record on LinkedIn",
     entries: {
       bsc: {
-        name: "bsc-mis",
         org: "Bilecik Şeyh Edebali Üniversitesi",
         role: "BSc, Management Information Systems",
-        type: "degree",
         summary:
           "Where the business side comes from: information systems, plus the computer club and the rock music society.",
       },
       gulenayva: {
-        name: "gulenayva",
         org: "Gülenayva İnteraktif Medya Ajansı",
         role: "Frontend Developer",
-        type: "digital agency",
         summary:
           "Where I learned the craft. Responsive, cross-browser client sites, CSS animation, and lazy-loaded WebP images to help SEO and speed.",
       },
       msc: {
-        name: "msc-computer-engineering",
         org: "İstanbul Ticaret Üniversitesi",
         role: "MSc, Computer Engineering",
-        type: "degree",
         summary: "Done alongside full-time work, to put engineering depth under the day job.",
       },
       atez: {
-        name: "atez",
         org: "ATEZ Yazılım Teknolojileri",
         role: "Frontend Developer",
-        type: "customs software",
         summary:
           "Internal web applications for a company that connects customs authorities, operators and logistics providers. Multi-language interfaces, with UI tests automated in Jest and Cypress.",
       },
       vodafone: {
-        name: "vodafone",
         org: "Vodafone, via Kafein Technology Solutions",
         role: "Software Developer",
-        type: "telecom",
         summary:
           "Worked on moving a major project from Angular to React and built a new Next.js app on Vodafone's UI framework, with server-side rendering for faster loads and Jest unit tests behind it. I also build tools for Vodafone's teams end to end, with NestJS on the backend.",
       },
     },
   },
+  projects: {
+    heading: "Projects",
+    status: { building: "building", live: "live", internal: "internal" },
+    privateNote: "private repo",
+    source: "Source",
+    live: "Live",
+  },
   skills: {
-    kicker: "02 / Skills",
-    heading: "What holds up in production.",
-    body: "No skill bars, no percentages. Each line is something I have done on a real product, and the tag says where.",
-    suites: [
-      {
-        file: "migration.spec.ts",
-        tests: [{ title: "moves a major Angular app to React", where: "vodafone" }],
-      },
-      {
-        file: "rendering.spec.ts",
-        tests: [
-          { title: "server-renders with Next.js to cut load times", where: "vodafone" },
-          { title: "lazy-loads WebP images", where: "gulenayva" },
-        ],
-      },
-      {
-        file: "testing.spec.ts",
-        tests: [
-          { title: "writes unit tests with Jest", where: "vodafone, atez" },
-          { title: "automates UI tests with Cypress and Puppeteer", where: "atez" },
-        ],
-      },
-      {
-        file: "interface.spec.ts",
-        tests: [
-          { title: "styles with styled-components, Tailwind CSS, Sass", where: "all" },
-          { title: "builds on Ant Design and Carbon", where: "atez" },
-          { title: "ships multi-language products with i18n", where: "atez" },
-        ],
-      },
-      {
-        file: "backend.spec.ts",
-        tests: [
-          { title: "builds APIs with NestJS", where: "vodafone, personal" },
-          { title: "ships full-stack products end to end", where: "vodafone, personal" },
-        ],
-      },
-      {
-        file: "ai.spec.ts",
-        running: true,
-        tests: [{ title: "builds with AI tooling", where: "now" }],
-      },
+    heading: "Skills",
+    items: [
+      { title: "Migrating a major Angular app to React", where: "Vodafone" },
+      { title: "Server-side rendering with Next.js", where: "Vodafone" },
+      { title: "Image performance with lazy-loaded WebP", where: "Gülenayva" },
+      { title: "Unit testing with Jest", where: "Vodafone, ATEZ" },
+      { title: "UI test automation with Cypress and Puppeteer", where: "ATEZ" },
+      { title: "Styling with styled-components, Tailwind CSS and Sass", where: "all teams" },
+      { title: "Building on Ant Design and Carbon", where: "ATEZ" },
+      { title: "Multi-language products with i18n", where: "ATEZ" },
+      { title: "APIs with NestJS", where: "Vodafone, personal" },
+      { title: "Full-stack delivery, end to end", where: "Vodafone, personal" },
+      { title: "AI-assisted development", where: "now" },
     ],
-    pass: "PASS",
-    runs: "RUNS",
-    summary: { tests: "Tests:", passed: "passed", running: "running", time: "Time:", years: "years" },
   },
   contact: {
-    kicker: "03 / Response",
-    heading: "That's the short version.",
+    heading: "Contact",
     body: "The full history is on LinkedIn. For anything else, write to me.",
     email: "Email",
-    footer: "Built with Next.js. Server-rendered, obviously.",
+    footer: "Built with Next.js.",
   },
 };
 
@@ -205,13 +155,14 @@ const tr: Dictionary = {
   },
   skip: "İçeriğe geç",
   masthead: { role: "Software Developer", place: "Türkiye", language: "Dil" },
-  hero: {
-    statusServer: "sunucudan gelen HTML",
-    statusHydrated: "hydrate edildi",
-    headline: ["Arayüzleri", "*hızlandırıyor*,", "kırılmalarını", "zorlaştırıyorum."],
-    intro:
-      "{years} yıldır yazılım geliştiriyorum: önce frontend, ürün uçtan uca gerektirdiğinde backend'de NestJS. Ajans işleriyle başladım, ATEZ'de gümrük yazılımları geliştirdim. Şimdi Kafein üzerinden Vodafone'un web ürünlerinde çalışıyorum; orada büyük bir uygulamayı Angular'dan React'e taşıyan ekipte geliştirme yaptım.",
-    diffTitle: "bir kod tabanını nasıl bırakırım",
+  nav: "Bölümler",
+  theme: { toLight: "Açık temaya geç", toDark: "Koyu temaya geç" },
+  intro: { tagline: "Arayüzleri *hızlandırıyor*, kırılmalarını zorlaştırıyorum." },
+  about: {
+    heading: "Hakkımda",
+    body: "{years} yıldır yazılım geliştiriyorum: önce frontend, ürün uçtan uca gerektirdiğinde backend'de NestJS. Ajans işleriyle başladım, ardından gümrük ve lojistik alanında kurum içi yazılımlar geliştirdim. Şimdi telekom sektöründe büyük ölçekli web ürünlerinde çalışıyorum; orada büyük bir uygulamayı Angular'dan React'e taşıyan ekipte yer aldım.",
+    personal: "Güncel kalmayı seviyorum, yazılım dünyasını hâlâ büyüleyici buluyorum ve bu dünyadaki insanlarla tanışmaktan keyif alıyorum.",
+    diffTitle: "Bir kod tabanını nasıl bırakırım",
     diff: [
       { before: "Angular", after: "React" },
       { before: "istemci tarafı render", after: "Next.js ile SSR" },
@@ -220,114 +171,71 @@ const tr: Dictionary = {
     ],
     removed: "Çıkarılan:",
     added: "Eklenen:",
-    facts: ["{years} yıl frontend", "3 ekip", "Bilgisayar Mühendisliği Yüksek Lisansı"],
   },
   career: {
-    kicker: "01 / Kariyer",
-    heading: "Tüm kariyer, bir network waterfall'u olarak.",
-    hint: "İncelemek için bir istek seç.",
-    listLabel: "Kariyer ve eğitim zaman çizelgesi",
-    columns: { name: "Ad", status: "Durum", type: "Tür", time: "Süre" },
+    heading: "Deneyim",
     ongoing: "şimdi",
-    pending: "sürüyor",
-    labels: { role: "rol", org: "yer", period: "dönem", stack: "stack" },
     more: "Tüm kayıt LinkedIn'de",
     entries: {
       bsc: {
-        name: "bsc-mis",
         org: "Bilecik Şeyh Edebali Üniversitesi",
         role: "Lisans, Yönetim Bilişim Sistemleri",
-        type: "derece",
         summary:
           "İş tarafını buradan aldım: bilişim sistemleri, yanında bilgisayar kulübü ve rock müzik topluluğu.",
       },
       gulenayva: {
-        name: "gulenayva",
         org: "Gülenayva İnteraktif Medya Ajansı",
         role: "Frontend Developer",
-        type: "dijital ajans",
         summary:
           "Zanaatı burada öğrendim. Responsive ve tarayıcılar arası uyumlu müşteri siteleri, CSS animasyonları, SEO ve hız için lazy-load edilen WebP görseller.",
       },
       msc: {
-        name: "msc-computer-engineering",
         org: "İstanbul Ticaret Üniversitesi",
         role: "Yüksek Lisans, Bilgisayar Mühendisliği",
-        type: "derece",
         summary: "Tam zamanlı çalışırken tamamladım; günlük işin altına mühendislik derinliği koymak için.",
       },
       atez: {
-        name: "atez",
         org: "ATEZ Yazılım Teknolojileri",
         role: "Frontend Developer",
-        type: "gümrük yazılımı",
         summary:
           "Gümrük idarelerini, operatörleri ve lojistik sağlayıcıları birbirine bağlayan bir şirket için kurum içi web uygulamaları. Çok dilli arayüzler, Jest ve Cypress ile otomatikleşen arayüz testleri.",
       },
       vodafone: {
-        name: "vodafone",
         org: "Vodafone, Kafein Technology Solutions üzerinden",
         role: "Software Developer",
-        type: "telekom",
         summary:
           "Büyük bir projenin Angular'dan React'e taşınmasında geliştirme yaptım ve Vodafone'un UI framework'ü üzerinde yeni bir Next.js uygulaması geliştirdim: daha hızlı yükleme için SSR, arkasında Jest birim testleri. Ayrıca Vodafone ekiplerinin kullandığı araçları, backend'de NestJS ile uçtan uca geliştiriyorum.",
       },
     },
   },
+  projects: {
+    heading: "Projeler",
+    status: { building: "geliştiriliyor", live: "yayında", internal: "kurum içi" },
+    privateNote: "kapalı repo",
+    source: "Kaynak",
+    live: "Canlı",
+  },
   skills: {
-    kicker: "02 / Yetkinlik",
-    heading: "Canlıda sınanmış olanlar.",
-    body: "Yetenek çubuğu yok, yüzde yok. Her satır gerçek bir üründe yaptığım bir iş; etiket nerede yaptığımı söylüyor.",
-    suites: [
-      {
-        file: "migration.spec.ts",
-        tests: [{ title: "büyük bir Angular uygulamasını React'e taşır", where: "vodafone" }],
-      },
-      {
-        file: "rendering.spec.ts",
-        tests: [
-          { title: "Next.js ile sunucuda render edip yüklemeyi hızlandırır", where: "vodafone" },
-          { title: "WebP görselleri lazy-load eder", where: "gulenayva" },
-        ],
-      },
-      {
-        file: "testing.spec.ts",
-        tests: [
-          { title: "Jest ile birim testleri yazar", where: "vodafone, atez" },
-          { title: "arayüz testlerini Cypress ve Puppeteer ile otomatikleştirir", where: "atez" },
-        ],
-      },
-      {
-        file: "interface.spec.ts",
-        tests: [
-          { title: "styled-components, Tailwind CSS ve Sass ile stil yazar", where: "hepsi" },
-          { title: "Ant Design ve Carbon üzerine arayüz kurar", where: "atez" },
-          { title: "i18n ile çok dilli ürünler çıkarır", where: "atez" },
-        ],
-      },
-      {
-        file: "backend.spec.ts",
-        tests: [
-          { title: "NestJS ile API geliştirir", where: "vodafone, kişisel" },
-          { title: "uçtan uca full stack ürün çıkarır", where: "vodafone, kişisel" },
-        ],
-      },
-      {
-        file: "ai.spec.ts",
-        running: true,
-        tests: [{ title: "yapay zekâ araçlarıyla geliştirir", where: "şimdi" }],
-      },
+    heading: "Yetkinlikler",
+    items: [
+      { title: "Büyük bir Angular uygulamasını React'e taşıma", where: "Vodafone" },
+      { title: "Next.js ile sunucu tarafı render", where: "Vodafone" },
+      { title: "Lazy-load edilen WebP ile görsel performansı", where: "Gülenayva" },
+      { title: "Jest ile birim testleri", where: "Vodafone, ATEZ" },
+      { title: "Cypress ve Puppeteer ile arayüz test otomasyonu", where: "ATEZ" },
+      { title: "styled-components, Tailwind CSS ve Sass ile stil", where: "tüm ekipler" },
+      { title: "Ant Design ve Carbon üzerine arayüz geliştirme", where: "ATEZ" },
+      { title: "i18n ile çok dilli ürünler", where: "ATEZ" },
+      { title: "NestJS ile API geliştirme", where: "Vodafone, kişisel" },
+      { title: "Uçtan uca full stack teslimat", where: "Vodafone, kişisel" },
+      { title: "Yapay zekâ destekli geliştirme", where: "şimdi" },
     ],
-    pass: "PASS",
-    runs: "RUNS",
-    summary: { tests: "Testler:", passed: "geçti", running: "sürüyor", time: "Süre:", years: "yıl" },
   },
   contact: {
-    kicker: "03 / Yanıt",
-    heading: "Kısa versiyonu bu.",
+    heading: "İletişim",
     body: "Tüm geçmiş LinkedIn'de. Geri kalan her şey için bana yaz.",
     email: "E-posta",
-    footer: "Next.js ile yapıldı. Tabii ki sunucuda render edildi.",
+    footer: "Next.js ile yapıldı.",
   },
 };
 

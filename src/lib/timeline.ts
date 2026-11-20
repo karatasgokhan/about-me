@@ -8,15 +8,6 @@ export function toYM(date: Date): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
 }
 
-/** Position of a period on an axis of whole years, in percent. */
-export function span(start: string, end: string, axisStartYear: number, axisEndYear: number) {
-  const axisStart = axisStartYear * 12;
-  const total = (axisEndYear - axisStartYear) * 12;
-  const left = ((toMonths(start) - axisStart) / total) * 100;
-  const width = ((toMonths(end) - toMonths(start)) / total) * 100;
-  return { left: round(left), width: round(width) };
-}
-
 export function wholeYearsBetween(start: string, end: string): number {
   return Math.floor((toMonths(end) - toMonths(start)) / 12);
 }
@@ -37,5 +28,3 @@ export function formatPeriod(
   };
   return `${format(start)} – ${end ? format(end) : ongoingLabel}`;
 }
-
-const round = (n: number) => Math.round(n * 100) / 100;

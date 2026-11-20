@@ -6,8 +6,13 @@ export type Locale = (typeof locales)[number];
 export const isLocale = (value: string): value is Locale =>
   (locales as readonly string[]).includes(value);
 
+/** Canonical origin. Override with NEXT_PUBLIC_SITE_URL for previews. */
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://gokhankaratas.com";
+
 export const person = {
   name: "Gökhan Karataş",
+  /** 3:2 photo under /public (1240×826), shown at the top of About. Leave empty to hide it. */
+  photo: "/profile.jpg",
   /** Leave a link empty to hide it. */
   links: {
     email: "gokhankaratas650@gmail.com",
@@ -30,7 +35,7 @@ export type Entry = {
   stack: string[];
 };
 
-/** Chronological, so the chart reads as a staircase. */
+/** Chronological; the page shows them newest first. */
 export const entries: Entry[] = [
   { id: "bsc", kind: "edu", start: "2014-09", end: "2018-06", yearsOnly: true, stack: [] },
   {
@@ -68,4 +73,3 @@ export const entries: Entry[] = [
 ];
 
 export const careerStart = "2018-05";
-export const axisStartYear = 2014;

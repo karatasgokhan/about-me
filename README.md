@@ -2,7 +2,7 @@
 
 Single-page About site for Gökhan Karataş, in English (`/en`) and Turkish (`/tr`).
 
-Next.js 15 (App Router, statically generated), React 19, TypeScript, Tailwind CSS v4. No UI or animation libraries: motion is plain CSS plus one `IntersectionObserver`.
+Next.js 15 (App Router, statically generated), React 19, TypeScript, Tailwind CSS v4. Sticky identity column on the left, content on the right, light and dark themes. No UI or animation libraries.
 
 ## Commands
 
@@ -17,14 +17,24 @@ yarn typecheck
 
 | Path | What |
 | --- | --- |
-| `src/content/profile.ts` | Facts: dates, stack, contact links |
+| `src/content/profile.ts` | Facts: dates, stack, contact links, optional photo |
 | `src/content/dictionary.ts` | All copy, in both languages |
-| `src/components/Hero.tsx` | Headline, intro, diff |
-| `src/components/career/` | Career timeline drawn as a network waterfall |
-| `src/components/Skills.tsx` | Skills printed as a test run |
+| `src/content/projects.ts` | Side projects, with copy in both languages. Empty list hides the section |
+| `src/components/Sidebar.tsx` | Name, role, tagline, section nav, links, language and theme controls |
+| `src/components/ThemeToggle.tsx` | Light/dark toggle |
+| `src/lib/theme.ts` | Theme colours and the no-flash script used in the layout |
+| `src/app/[locale]/opengraph-image.tsx` | Share card per language |
+| `src/app/sitemap.ts`, `src/app/robots.ts` | Sitemap and robots |
+| `src/components/About.tsx` | Intro paragraph and the before/after list |
+| `src/components/Career.tsx` | Experience and education, newest first |
+| `src/components/Projects.tsx` | Project entries: status, problem, architecture, stack |
+| `src/components/Skills.tsx` | What I have done, and where |
 | `src/components/Contact.tsx` | Contact links and footer |
-| `src/app/globals.css` | Design tokens and all animations |
+| `src/app/globals.css` | Design tokens for both themes, link, nav and toggle styles |
+| `docs/design-references.md` | Notes on the reference sites and what was taken from each |
 
-Durations ("8 years", the length of the current role's bar) are computed at build time, so rebuild occasionally.
+Durations ("8 years") are computed at build time, so rebuild occasionally.
 
-Set `NEXT_PUBLIC_SITE_URL` in production to emit canonical and `hreflang` links.
+The canonical origin defaults to `https://gokhankaratas.com`; set `NEXT_PUBLIC_SITE_URL` to override it. `/` redirects to `/tr` for Turkish browsers and to `/en` otherwise.
+
+`src/content/projects.ts` currently holds one placeholder project; replace it before deploying.
