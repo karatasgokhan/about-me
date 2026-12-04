@@ -41,6 +41,8 @@ export type Dictionary = {
     privateNote: string;
     source: string;
     live: string;
+    /** Shown while the project list is empty. */
+    soon: string;
   };
   skills: {
     heading: string;
@@ -122,6 +124,7 @@ const en: Dictionary = {
     privateNote: "private repo",
     source: "Source",
     live: "Live",
+    soon: "I'm building a few projects in private repos. Details on each will be here soon.",
   },
   skills: {
     heading: "Skills",
@@ -160,7 +163,7 @@ const tr: Dictionary = {
   intro: { tagline: "Arayüzleri *hızlandırıyor*, kırılmalarını zorlaştırıyorum." },
   about: {
     heading: "Hakkımda",
-    body: "{years} yıldır yazılım geliştiriyorum: önce frontend, ürün uçtan uca gerektirdiğinde backend'de NestJS. Ajans işleriyle başladım, ardından gümrük ve lojistik alanında kurum içi yazılımlar geliştirdim. Şimdi telekom sektöründe büyük ölçekli web ürünlerinde çalışıyorum; orada büyük bir uygulamayı Angular'dan React'e taşıyan ekipte yer aldım.",
+    body: "{years} yıldır yazılım geliştiriyorum. Ağırlıklı olarak frontend tarafında çalışıyorum; ürün uçtan uca bir çözüm gerektirdiğinde backend'de NestJS kullanıyorum. Kariyerime ajans projeleriyle başladım, ardından gümrük ve lojistik alanında kurum içi yazılımlar geliştirdim. Şu anda telekom sektöründe büyük ölçekli web ürünleri üzerinde çalışıyorum; bu süreçte büyük bir uygulamanın Angular'dan React'e taşınmasında görev aldım.",
     personal: "Güncel kalmayı seviyorum, yazılım dünyasını hâlâ büyüleyici buluyorum ve bu dünyadaki insanlarla tanışmaktan keyif alıyorum.",
     diffTitle: "Bir kod tabanını nasıl bırakırım",
     diff: [
@@ -214,6 +217,7 @@ const tr: Dictionary = {
     privateNote: "kapalı repo",
     source: "Kaynak",
     live: "Canlı",
+    soon: "Şu anda kapalı repolarda birkaç proje üzerinde çalışıyorum. Ayrıntılar yakında burada olacak.",
   },
   skills: {
     heading: "Yetkinlikler",

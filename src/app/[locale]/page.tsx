@@ -18,12 +18,11 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   // The page is statically generated, so "now" is the time of the last build.
   const today = new Date();
   const years = wholeYearsBetween(careerStart, toYM(today));
-  const showProjects = projects.length > 0;
 
   const sections = [
     { id: "about", label: t.about.heading },
     { id: "career", label: t.career.heading },
-    ...(showProjects ? [{ id: "projects", label: t.projects.heading }] : []),
+    { id: "projects", label: t.projects.heading },
     { id: "skills", label: t.skills.heading },
     { id: "contact", label: t.contact.heading },
   ];
@@ -41,7 +40,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         <main id="main">
           <About years={years} t={t.about} />
           <Career locale={locale} t={t.career} />
-          {showProjects && <Projects locale={locale} projects={projects} t={t.projects} />}
+          <Projects locale={locale} projects={projects} t={t.projects} />
           <Skills t={t.skills} />
         </main>
         <Contact year={today.getFullYear()} t={t.contact} />

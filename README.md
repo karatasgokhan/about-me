@@ -19,7 +19,7 @@ yarn typecheck
 | --- | --- |
 | `src/content/profile.ts` | Facts: dates, stack, contact links, optional photo |
 | `src/content/dictionary.ts` | All copy, in both languages |
-| `src/content/projects.ts` | Side projects, with copy in both languages. Empty list hides the section |
+| `src/content/projects.ts` | Side projects, with copy in both languages. An empty list shows a "coming soon" note |
 | `src/components/Sidebar.tsx` | Name, role, tagline, section nav, links, language and theme controls |
 | `src/components/ThemeToggle.tsx` | Light/dark toggle |
 | `src/lib/theme.ts` | Theme colours and the no-flash script used in the layout |
@@ -36,5 +36,3 @@ yarn typecheck
 Durations ("8 years") are computed at build time, so rebuild occasionally.
 
 The canonical origin defaults to `https://gokhankaratas.com`; set `NEXT_PUBLIC_SITE_URL` to override it. `/` redirects to `/tr` for Turkish browsers and to `/en` otherwise.
-
-`src/content/projects.ts` currently holds one placeholder project; replace it before deploying.
