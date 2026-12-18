@@ -26,7 +26,31 @@ export type Project = {
  * To open a project up later: set `visibility: "public"` and add `repoUrl`
  * and/or `liveUrl`. The "Source" and "Live" links appear on their own.
  */
-export const projects: Project[] = [];
+export const projects: Project[] = [
+  {
+    id: "a11y-seo-auditor",
+    visibility: "private",
+    status: "building",
+    title: { en: "AI A11y & SEO Auditor", tr: "AI A11y & SEO Auditor" },
+    problem: {
+      en: "Accessibility and SEO scanners list hundreds of findings but rarely say what to fix first, or how, in a given project. This one explains each finding and grounds the fix in the project's own docs.",
+      tr: "Erişilebilirlik ve SEO tarayıcıları yüzlerce bulgu listeliyor ama bir projede önce neyin, nasıl düzeltileceğini pek söylemiyor. Bu araç her bulguyu açıklıyor ve çözümü projenin kendi dokümanlarına dayandırıyor.",
+    },
+    architecture: {
+      en: [
+        "An SDK scans the live DOM with axe-core against WCAG 2.1 AA, alongside SEO checks.",
+        "A local LLM (Ollama) interprets the findings.",
+        "A RAG pipeline (Ollama embeddings, pgvector) grounds each suggestion in the project's docs.",
+      ],
+      tr: [
+        "Bir SDK, canlı DOM'u axe-core ile WCAG 2.1 AA'ya göre tarıyor; yanında SEO kontrolleri var.",
+        "Bulguları yerel bir LLM (Ollama) yorumluyor.",
+        "RAG pipeline'ı (Ollama embeddings, pgvector) her öneriyi projenin dokümanlarına dayandırıyor.",
+      ],
+    },
+    stack: ["Next.js", "Ollama", "pgvector", "axe-core", "RAG"],
+  },
+];
 
 export const projectLinks = (project: Project) =>
   project.visibility === "public"

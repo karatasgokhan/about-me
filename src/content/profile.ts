@@ -32,6 +32,8 @@ export type Entry = {
   end: string | null;
   /** Show years only (the source gives no months) */
   yearsOnly?: boolean;
+  /** On hold rather than ongoing (end stays null) */
+  paused?: boolean;
   stack: string[];
 };
 
@@ -45,7 +47,7 @@ export const entries: Entry[] = [
     end: "2021-02",
     stack: ["HTML", "CSS", "Sass", "JavaScript", "React", "Redux"],
   },
-  { id: "msc", kind: "edu", start: "2020-09", end: "2023-06", yearsOnly: true, stack: [] },
+  { id: "msc", kind: "edu", start: "2020-09", end: null, yearsOnly: true, paused: true, stack: [] },
   {
     id: "atez",
     kind: "work",
@@ -68,7 +70,19 @@ export const entries: Entry[] = [
     kind: "work",
     start: "2022-09",
     end: null,
-    stack: ["React", "Next.js", "SSR", "NestJS", "Vue.js", "styled-components", "Jest", "REST APIs"],
+    stack: [
+      "React",
+      "Next.js",
+      "SSR",
+      "NestJS",
+      "Vue.js",
+      "TimescaleDB",
+      "Redis",
+      "Ollama",
+      "LiteLLM",
+      "styled-components",
+      "Jest",
+    ],
   },
 ];
 

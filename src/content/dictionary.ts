@@ -31,6 +31,8 @@ export type Dictionary = {
   career: {
     heading: string;
     ongoing: string;
+    /** Shown in place of an end date for an entry on hold */
+    paused: string;
     more: string;
     entries: Record<EntryId, EntryCopy>;
   };
@@ -70,13 +72,14 @@ const en: Dictionary = {
   intro: { tagline: "I make frontends *faster*, and harder to break." },
   about: {
     heading: "About",
-    body: "Software developer, {years} years in. Frontend first, with NestJS on the backend when a product needs the whole stack. I started on agency sites, moved on to internal software for customs and logistics, and now work on large-scale web products in telecom, where I was part of the team that moved a major app from Angular to React. Lately I also build with AI: RAG, local LLMs and agents.",
+    body: "Software developer, {years} years in. Frontend first, with NestJS on the backend when a product needs the whole stack. I started on agency sites, moved on to internal software for customs and logistics, and now build internal platforms for Vodafone Türkiye end to end, among them an AI search visibility (GEO) platform and a real user monitoring (RUM) platform. I care about web performance, and I use local LLMs, RAG and agentic workflows in real projects.",
     personal: "I like to stay current, I still find the software world fascinating, and I enjoy meeting the people in it.",
     diffTitle: "How I leave a codebase",
     diff: [
       { before: "Angular", after: "React" },
       { before: "client-side rendering", after: "Next.js with SSR" },
       { before: "“it works on my machine”", after: "Jest, Cypress, Puppeteer" },
+      { before: "guessing at performance", after: "real user monitoring" },
       { before: "writing every line by hand", after: "pairing with AI tools" },
     ],
     removed: "Removed:",
@@ -85,6 +88,7 @@ const en: Dictionary = {
   career: {
     heading: "Experience",
     ongoing: "now",
+    paused: "on hold",
     more: "Full record on LinkedIn",
     entries: {
       bsc: {
@@ -102,19 +106,20 @@ const en: Dictionary = {
       msc: {
         org: "İstanbul Ticaret Üniversitesi",
         role: "MSc, Computer Engineering",
-        summary: "Done alongside full-time work, to put engineering depth under the day job.",
+        summary:
+          "Started alongside full-time work. Coursework is complete; enrolment is on hold at the thesis stage (topic: steganography).",
       },
       atez: {
         org: "ATEZ Yazılım Teknolojileri",
         role: "Frontend Developer",
         summary:
-          "Internal web applications for a company that connects customs authorities, operators and logistics providers. Multi-language interfaces, with UI tests automated in Jest and Cypress.",
+          "Internal web applications for a company that connects customs authorities, operators and logistics providers. Data-heavy, multi-language interfaces on Tailwind CSS, Ant Design and IBM Carbon, with UI tests automated in Jest, Cypress and Puppeteer.",
       },
       vodafone: {
         org: "Vodafone, via Kafein Technology Solutions",
         role: "Software Developer",
         summary:
-          "Worked on moving a major project from Angular to React and built a new Next.js app on Vodafone's UI framework, with server-side rendering for faster loads and Jest unit tests behind it. I also build tools for Vodafone's teams end to end, with NestJS on the backend.",
+          "Built an internal AI search visibility (GEO) platform that tracks how the brand shows up in ChatGPT, Gemini, Perplexity and Claude, scoring reference rate and share of voice with LLM-as-judge. Built a real user monitoring (RUM) platform: vanilla JS sensors collect Core Web Vitals, NestJS, TimescaleDB and Redis store them, and a local LLM (Ollama) or LiteLLM turns them into insights. Also: a Next.js app with SSR on Vodafone's UI framework, the Angular to React migration, a highlight and guided-tour engine with a no-code builder for Adobe Target, NestJS internal tools, and a staged roadmap for measuring AI-assisted coding across teams.",
       },
     },
   },
@@ -129,6 +134,9 @@ const en: Dictionary = {
   skills: {
     heading: "Skills",
     items: [
+      { title: "AI search visibility (GEO) with LLM-as-judge", where: "Vodafone" },
+      { title: "Real user monitoring and Core Web Vitals", where: "Vodafone" },
+      { title: "No-code guided tours for Adobe Target", where: "Vodafone" },
       { title: "Migrating a major Angular app to React", where: "Vodafone" },
       { title: "Server-side rendering with Next.js", where: "Vodafone" },
       { title: "Image performance with lazy-loaded WebP", where: "Gülenayva" },
@@ -139,8 +147,9 @@ const en: Dictionary = {
       { title: "Multi-language products with i18n", where: "ATEZ" },
       { title: "APIs with NestJS", where: "Vodafone, personal" },
       { title: "Full-stack delivery, end to end", where: "Vodafone, personal" },
-      { title: "RAG, local LLMs and AI agents", where: "now" },
-      { title: "AI-assisted development", where: "now" },
+      { title: "Local LLMs (Ollama), RAG and agentic workflows", where: "Vodafone, personal" },
+      { title: "Accessibility (WCAG 2.1 AA) and SEO auditing", where: "personal" },
+      { title: "Rolling out AI-assisted coding across teams", where: "Vodafone" },
     ],
   },
   contact: {
@@ -164,13 +173,14 @@ const tr: Dictionary = {
   intro: { tagline: "Arayüzleri *hızlandırıyor*, kırılmalarını zorlaştırıyorum." },
   about: {
     heading: "Hakkımda",
-    body: "{years} yıldır yazılım geliştiriyorum. Ağırlıklı olarak frontend tarafında çalışıyorum; ürün uçtan uca bir çözüm gerektirdiğinde backend'de NestJS kullanıyorum. Kariyerime ajans projeleriyle başladım, ardından gümrük ve lojistik alanında kurum içi yazılımlar geliştirdim. Şu anda telekom sektöründe büyük ölçekli web ürünleri üzerinde çalışıyorum; bu süreçte büyük bir uygulamanın Angular'dan React'e taşınmasında görev aldım. Son dönemde yapay zekâyla da geliştiriyorum: RAG, yerel LLM'ler ve ajanlar.",
+    body: "{years} yıldır yazılım geliştiriyorum. Ağırlıklı olarak frontend tarafında çalışıyorum; ürün uçtan uca bir çözüm gerektirdiğinde backend'de NestJS kullanıyorum. Kariyerime ajans projeleriyle başladım, ardından gümrük ve lojistik alanında kurum içi yazılımlar geliştirdim. Şu anda Vodafone Türkiye için, aralarında bir AI Search Visibility (GEO) platformu ve bir Real User Monitoring (RUM) platformu olan iç platformları uçtan uca geliştiriyorum. Web performansına odaklanıyorum; yerel LLM'leri, RAG'i ve agentic workflow'ları gerçek projelerde kullanıyorum.",
     personal: "Güncel kalmayı seviyorum, yazılım dünyasını hâlâ büyüleyici buluyorum ve bu dünyadaki insanlarla tanışmaktan keyif alıyorum.",
     diffTitle: "Bir kod tabanını nasıl bırakırım",
     diff: [
       { before: "Angular", after: "React" },
       { before: "istemci tarafı render", after: "Next.js ile SSR" },
       { before: "“bende çalışıyor”", after: "Jest, Cypress, Puppeteer" },
+      { before: "performansı tahmin etmek", after: "gerçek kullanıcı ölçümü" },
       { before: "her satırı elle yazmak", after: "yapay zekâ araçlarıyla çalışmak" },
     ],
     removed: "Çıkarılan:",
@@ -179,6 +189,7 @@ const tr: Dictionary = {
   career: {
     heading: "Deneyim",
     ongoing: "şimdi",
+    paused: "kayıt donduruldu",
     more: "Tüm kayıt LinkedIn'de",
     entries: {
       bsc: {
@@ -196,19 +207,20 @@ const tr: Dictionary = {
       msc: {
         org: "İstanbul Ticaret Üniversitesi",
         role: "Yüksek Lisans, Bilgisayar Mühendisliği",
-        summary: "Tam zamanlı çalışırken tamamladım; günlük işin altına mühendislik derinliği koymak için.",
+        summary:
+          "Tam zamanlı çalışırken başladım. Dersleri tamamladım; tez aşamasında kaydımı dondurdum (konu: steganografi).",
       },
       atez: {
         org: "ATEZ Yazılım Teknolojileri",
         role: "Frontend Developer",
         summary:
-          "Gümrük idarelerini, operatörleri ve lojistik sağlayıcıları birbirine bağlayan bir şirket için kurum içi web uygulamaları. Çok dilli arayüzler, Jest ve Cypress ile otomatikleşen arayüz testleri.",
+          "Gümrük idarelerini, operatörleri ve lojistik sağlayıcıları birbirine bağlayan bir şirket için kurum içi web uygulamaları. Tailwind CSS, Ant Design ve IBM Carbon ile yoğun veri içeren, çok dilli arayüzler; Jest, Cypress ve Puppeteer ile otomatikleşen arayüz testleri.",
       },
       vodafone: {
         org: "Vodafone, Kafein Technology Solutions üzerinden",
         role: "Software Developer",
         summary:
-          "Büyük bir projenin Angular'dan React'e taşınmasında geliştirme yaptım ve Vodafone'un UI framework'ü üzerinde yeni bir Next.js uygulaması geliştirdim: daha hızlı yükleme için SSR, arkasında Jest birim testleri. Ayrıca Vodafone ekiplerinin kullandığı araçları, backend'de NestJS ile uçtan uca geliştiriyorum.",
+          "Markanın ChatGPT, Gemini, Perplexity ve Claude'daki görünürlüğünü takip eden, reference rate ve share of voice'u LLM-as-judge ile ölçen kurum içi AI Search Visibility (GEO) platformunu geliştirdim. Vanilla JS sensörleriyle Core Web Vitals toplayan, NestJS, TimescaleDB ve Redis üzerinde çalışan, yerel LLM (Ollama) veya LiteLLM ile içgörü üreten Real User Monitoring (RUM) platformunu geliştirdim. Ayrıca: Vodafone'un UI framework'ü üzerinde SSR'lı bir Next.js uygulaması, Angular'dan React'e geçiş, Adobe Target için no-code builder içeren highlight ve guided tour altyapısı, NestJS ile iç araçlar ve ekiplerde AI destekli kod kullanımını ölçmek için aşamalı bir yol haritası.",
       },
     },
   },
@@ -223,6 +235,9 @@ const tr: Dictionary = {
   skills: {
     heading: "Yetkinlikler",
     items: [
+      { title: "LLM-as-judge ile AI arama görünürlüğü (GEO)", where: "Vodafone" },
+      { title: "Real user monitoring ve Core Web Vitals", where: "Vodafone" },
+      { title: "Adobe Target için no-code guided tour'lar", where: "Vodafone" },
       { title: "Büyük bir Angular uygulamasını React'e taşıma", where: "Vodafone" },
       { title: "Next.js ile sunucu tarafı render", where: "Vodafone" },
       { title: "Lazy-load edilen WebP ile görsel performansı", where: "Gülenayva" },
@@ -233,8 +248,9 @@ const tr: Dictionary = {
       { title: "i18n ile çok dilli ürünler", where: "ATEZ" },
       { title: "NestJS ile API geliştirme", where: "Vodafone, kişisel" },
       { title: "Uçtan uca full stack teslimat", where: "Vodafone, kişisel" },
-      { title: "RAG, yerel LLM'ler ve AI ajanları", where: "şimdi" },
-      { title: "Yapay zekâ destekli geliştirme", where: "şimdi" },
+      { title: "Yerel LLM (Ollama), RAG ve agentic workflow'lar", where: "Vodafone, kişisel" },
+      { title: "Erişilebilirlik (WCAG 2.1 AA) ve SEO denetimi", where: "kişisel" },
+      { title: "Ekiplerde AI destekli kodlamayı yaygınlaştırma", where: "Vodafone" },
     ],
   },
   contact: {
