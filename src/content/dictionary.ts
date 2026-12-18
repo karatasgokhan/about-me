@@ -59,18 +59,18 @@ export type Dictionary = {
 
 const en: Dictionary = {
   meta: {
-    title: "Gökhan Karataş, Software Developer",
+    title: "Gökhan Karataş, Full-Stack & AI Engineer",
     description:
-      "Software developer focused on the frontend, working across agency, product and enterprise teams since 2018. React, Next.js, NestJS and TypeScript; migrations, server rendering and test automation.",
+      "Full-stack and AI engineer, working across agency, product and enterprise teams since 2018. React, Next.js, NestJS and TypeScript; RAG, local LLMs and AI agents; web performance, migrations and test automation.",
   },
   skip: "Skip to content",
-  masthead: { role: "Software Developer", place: "Türkiye", language: "Language" },
+  masthead: { role: "Full-Stack & AI Engineer", place: "Türkiye", language: "Language" },
   nav: "Sections",
   theme: { toLight: "Switch to light theme", toDark: "Switch to dark theme" },
   intro: { tagline: "I make frontends *faster*, and harder to break." },
   about: {
     heading: "About",
-    body: "Software developer, {years} years in. Frontend first, with NestJS on the backend when a product needs the whole stack. I started on agency sites, moved on to internal software for customs and logistics, and now work on large-scale web products in telecom, where I was part of the team that moved a major app from Angular to React.",
+    body: "Software developer, {years} years in. Frontend first, with NestJS on the backend when a product needs the whole stack. I started on agency sites, moved on to internal software for customs and logistics, and now work on large-scale web products in telecom, where I was part of the team that moved a major app from Angular to React. Lately I also build with AI: RAG, local LLMs and agents.",
     personal: "I like to stay current, I still find the software world fascinating, and I enjoy meeting the people in it.",
     diffTitle: "How I leave a codebase",
     diff: [
@@ -139,6 +139,7 @@ const en: Dictionary = {
       { title: "Multi-language products with i18n", where: "ATEZ" },
       { title: "APIs with NestJS", where: "Vodafone, personal" },
       { title: "Full-stack delivery, end to end", where: "Vodafone, personal" },
+      { title: "RAG, local LLMs and AI agents", where: "now" },
       { title: "AI-assisted development", where: "now" },
     ],
   },
@@ -152,18 +153,18 @@ const en: Dictionary = {
 
 const tr: Dictionary = {
   meta: {
-    title: "Gökhan Karataş, Software Developer",
+    title: "Gökhan Karataş, Full-Stack & AI Engineer",
     description:
-      "2018'den beri ajans, ürün ve kurumsal ekiplerde çalışan, frontend ağırlıklı yazılım geliştirici. React, Next.js, NestJS ve TypeScript; migrasyon, sunucu tarafı render ve test otomasyonu.",
+      "2018'den beri ajans, ürün ve kurumsal ekiplerde çalışan full stack ve yapay zekâ mühendisi. React, Next.js, NestJS ve TypeScript; RAG, yerel LLM'ler ve AI ajanları; web performansı, migrasyon ve test otomasyonu.",
   },
   skip: "İçeriğe geç",
-  masthead: { role: "Software Developer", place: "Türkiye", language: "Dil" },
+  masthead: { role: "Full-Stack & AI Engineer", place: "Türkiye", language: "Dil" },
   nav: "Bölümler",
   theme: { toLight: "Açık temaya geç", toDark: "Koyu temaya geç" },
   intro: { tagline: "Arayüzleri *hızlandırıyor*, kırılmalarını zorlaştırıyorum." },
   about: {
     heading: "Hakkımda",
-    body: "{years} yıldır yazılım geliştiriyorum. Ağırlıklı olarak frontend tarafında çalışıyorum; ürün uçtan uca bir çözüm gerektirdiğinde backend'de NestJS kullanıyorum. Kariyerime ajans projeleriyle başladım, ardından gümrük ve lojistik alanında kurum içi yazılımlar geliştirdim. Şu anda telekom sektöründe büyük ölçekli web ürünleri üzerinde çalışıyorum; bu süreçte büyük bir uygulamanın Angular'dan React'e taşınmasında görev aldım.",
+    body: "{years} yıldır yazılım geliştiriyorum. Ağırlıklı olarak frontend tarafında çalışıyorum; ürün uçtan uca bir çözüm gerektirdiğinde backend'de NestJS kullanıyorum. Kariyerime ajans projeleriyle başladım, ardından gümrük ve lojistik alanında kurum içi yazılımlar geliştirdim. Şu anda telekom sektöründe büyük ölçekli web ürünleri üzerinde çalışıyorum; bu süreçte büyük bir uygulamanın Angular'dan React'e taşınmasında görev aldım. Son dönemde yapay zekâyla da geliştiriyorum: RAG, yerel LLM'ler ve ajanlar.",
     personal: "Güncel kalmayı seviyorum, yazılım dünyasını hâlâ büyüleyici buluyorum ve bu dünyadaki insanlarla tanışmaktan keyif alıyorum.",
     diffTitle: "Bir kod tabanını nasıl bırakırım",
     diff: [
@@ -232,6 +233,7 @@ const tr: Dictionary = {
       { title: "i18n ile çok dilli ürünler", where: "ATEZ" },
       { title: "NestJS ile API geliştirme", where: "Vodafone, kişisel" },
       { title: "Uçtan uca full stack teslimat", where: "Vodafone, kişisel" },
+      { title: "RAG, yerel LLM'ler ve AI ajanları", where: "şimdi" },
       { title: "Yapay zekâ destekli geliştirme", where: "şimdi" },
     ],
   },

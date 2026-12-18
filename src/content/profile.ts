@@ -16,7 +16,7 @@ export const person = {
   /** Leave a link empty to hide it. */
   links: {
     email: "gokhankaratas650@gmail.com",
-    linkedin: "https://www.linkedin.com/in/g%C3%B6khan-karata%C5%9F/",
+    linkedin: "https://www.linkedin.com/in/gokhan-karatas/",
     github: "https://github.com/karatasgokhan",
   },
 } as const;
@@ -68,7 +68,7 @@ export const entries: Entry[] = [
     kind: "work",
     start: "2022-09",
     end: null,
-    stack: ["React", "Next.js", "SSR", "NestJS", "styled-components", "Jest", "REST APIs"],
+    stack: ["React", "Next.js", "SSR", "NestJS", "Vue.js", "styled-components", "Jest", "REST APIs"],
   },
 ];
 
