@@ -29,6 +29,7 @@ yarn typecheck
 | `src/components/Career.tsx` | Experience and education, newest first |
 | `src/components/Projects.tsx` | The first three projects on the home page, in short |
 | `src/components/ProjectList.tsx` | Project entries: status, problem, stack, links; with screenshot and architecture on the projects page |
+| `src/components/PostDemo.tsx` | The box on a post that leads to its demo, taken from `projects.ts` |
 | `src/components/PageShell.tsx` | The two-column layout of the projects and blog pages |
 | `src/app/[locale]/projects/` | The page with all projects |
 | `src/components/Skills.tsx` | What I have done, and where |
@@ -45,7 +46,7 @@ yarn typecheck
 
 1. Add an entry to `src/content/projects.ts`, with its text in both languages. The list order is the display order: public projects first. The home page shows the first three.
 2. For a screenshot, save it as `public/projects/<id>.webp`, at least 640 px wide if possible, and set `screenshot.alt` in both languages. The page shows a 4:3 crop from the top. Without `screenshot` the entry is text only.
-3. For the "Source" and "Live" links, set `visibility: "public"` with `repoUrl` and/or `liveUrl`. For the "Article" link, set `post` to the slug of its blog post; it appears once that post is published.
+3. For the "Source" and "Live" links, set `visibility: "public"` with `repoUrl` and/or `liveUrl`. For the "Article" link, set `post` to the slug of its blog post; it appears once that post is published, and the post gets a box that leads to the demo.
 
 ## Notes
 

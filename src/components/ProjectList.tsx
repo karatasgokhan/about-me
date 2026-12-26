@@ -1,14 +1,17 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
-import Image from "next/image";
 import type { Dictionary } from "@/content/dictionary";
 import type { Locale } from "@/content/profile";
 import { projectLinks, type Project } from "@/content/projects";
 import { getPost, postPath } from "@/lib/blog";
-import { publicDir } from "@/lib/markdown";
+import { Screenshot } from "./Screenshot";
 import { Tags } from "./Tags";
 
-/** Project entries. `detailed` adds the screenshot and how each one is built. */
+/**
+ * Project entries. `detailed` adds the screenshot and how each one is built.
+ *
+ * A click anywhere on an entry follows its main link: on the home page the
+ * title, which leads to the entry on the projects page; there, the article, or
+ * the source while there is no article. An entry with no link does not react.
+ */
 export function ProjectList({
   locale,
   projects,
@@ -35,29 +38,40 @@ export function ProjectList({
     <ul className={`group/list ${detailed ? "space-y-14" : "space-y-10"}`}>
       {projects.map((project, index) => {
         const { repoUrl, liveUrl } = projectLinks(project);
+        const articleUrl =
+          project.post && getPost(locale, project.post) ? postPath(locale, project.post) : undefined;
         const links = [
           { label: t.source, href: repoUrl },
           { label: t.live, href: liveUrl },
-          { label: t.article, href: project.post && getPost(locale, project.post) && postPath(locale, project.post) },
+          { label: t.article, href: articleUrl },
         ].filter((link) => link.href);
-        const screenshot = detailed ? project.screenshot : undefined;
-        const src = `/projects/${project.id}.webp`;
-        if (screenshot && !existsSync(join(publicDir, src))) {
-          throw new Error(`src/content/projects.ts: "${project.id}" has a screenshot, but public${src} does not exist`);
-        }
+        const mainUrl = detailed ? (articleUrl ?? repoUrl ?? liveUrl) : `/${locale}/projects#${project.id}`;
+        const withScreenshot = detailed && project.screenshot;
 
         return (
           <li
             key={project.id}
-            className="group relative transition-opacity duration-300 lg:group-hover/list:opacity-50 lg:hover:opacity-100!"
+            id={detailed ? project.id : undefined}
+            data-clickable={mainUrl ? "" : undefined}
+            className="group relative isolate scroll-mt-16 transition-opacity duration-300 lg:scroll-mt-24 lg:group-has-[[data-clickable]:hover]/list:opacity-50 lg:data-clickable:hover:opacity-100!"
           >
-            <span
-              aria-hidden="true"
-              className="absolute -inset-x-5 -inset-y-4 hidden rounded-lg transition-colors duration-300 lg:block lg:group-hover:bg-surface"
-            />
-            <article className="relative">
+            {mainUrl && (
+              <span
+                aria-hidden="true"
+                className="absolute -inset-x-5 -inset-y-4 -z-10 hidden rounded-lg transition-colors duration-300 lg:block lg:group-hover:bg-surface"
+              />
+            )}
+            <article>
               <header className="flex items-baseline gap-3">
-                <Heading className="font-medium">{project.title[locale]}</Heading>
+                <Heading className="font-medium">
+                  {detailed ? (
+                    project.title[locale]
+                  ) : (
+                    <a href={mainUrl} className="link entry-link">
+                      {project.title[locale]}
+                    </a>
+                  )}
+                </Heading>
                 <span aria-hidden="true" className="leader" />
                 <p className="shrink-0 font-mono text-xs text-mute">
                   <span className={project.status === "live" ? "text-plus" : "text-accent"}>
@@ -67,17 +81,15 @@ export function ProjectList({
                 </p>
               </header>
 
-              <div className={screenshot && "sm:flex sm:items-start sm:gap-6"}>
+              <div className={withScreenshot ? "sm:flex sm:items-start sm:gap-6" : undefined}>
                 <p className="mt-2 flex-1 text-[0.9688rem]">{project.problem[locale]}</p>
-                {screenshot && (
-                  <Image
-                    src={src}
-                    alt={screenshot.alt[locale]}
-                    width={640}
-                    height={480}
+                {withScreenshot && (
+                  <Screenshot
+                    locale={locale}
+                    project={project}
                     priority={index === 0}
                     sizes="(min-width: 640px) 208px, 100vw"
-                    className="mt-4 aspect-[4/3] w-full rounded-lg object-cover object-top ring-1 ring-rule sm:mt-3 sm:w-52 sm:shrink-0"
+                    className="mt-4 w-full rounded-lg sm:mt-3 sm:w-52 sm:shrink-0"
                   />
                 )}
               </div>
@@ -104,7 +116,7 @@ export function ProjectList({
                       key={link.label}
                       href={link.href}
                       aria-label={`${link.label}: ${project.title[locale]}`}
-                      className="link"
+                      className={`link ${detailed && link.href === mainUrl ? "entry-link" : "relative z-10"}`}
                     >
                       {link.label}{" "}
                       <span aria-hidden="true" className="arrow">

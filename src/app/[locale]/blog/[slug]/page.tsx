@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/PageShell";
+import { PostDemo } from "@/components/PostDemo";
 import { SectionNav } from "@/components/SectionNav";
 import { Tags } from "@/components/Tags";
 import { getDictionary } from "@/content/dictionary";
@@ -140,6 +141,7 @@ export default async function PostPage({ params }: { params: Params }) {
   return (
     <PageShell locale={locale} rss paths={{ en: pathFor("en"), tr: pathFor("tr") }} intro={intro} t={t}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(post) }} />
+      <PostDemo locale={locale} slug={slug} t={t.blog.demo} />
       {/* Safe: renderMarkdown escapes raw HTML and the build rejects other URL schemes. */}
       <article className="post" dangerouslySetInnerHTML={{ __html: post.html }} />
 

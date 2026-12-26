@@ -64,6 +64,14 @@ export type Dictionary = {
     updated: string;
     draft: string;
     toc: string;
+    /** The box on a post that has a demo */
+    demo: {
+      /** {title} is replaced with the project's title. */
+      heading: string;
+      body: string;
+      open: string;
+      code: string;
+    };
     sources: string;
     more: string;
     newer: string;
@@ -168,6 +176,12 @@ const en: Dictionary = {
     updated: "updated",
     draft: "draft",
     toc: "Contents",
+    demo: {
+      heading: "Demo: {title}",
+      body: "This post has a working demo.",
+      open: "Open the demo",
+      code: "Code on GitHub",
+    },
     sources: "Sources",
     more: "More posts",
     newer: "Newer",
@@ -288,6 +302,12 @@ const tr: Dictionary = {
     updated: "güncellendi",
     draft: "taslak",
     toc: "İçindekiler",
+    demo: {
+      heading: "Demo: {title}",
+      body: "Bu yazının çalışan bir demosu var.",
+      open: "Demoyu aç",
+      code: "Kodu GitHub'da",
+    },
     sources: "Kaynaklar",
     more: "Diğer yazılar",
     newer: "Sonraki",

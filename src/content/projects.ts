@@ -17,7 +17,7 @@ export type Project = {
   stack: string[];
   repoUrl?: string;
   liveUrl?: string;
-  /** Slug of the blog post about it. The link shows once that post is published in the reader's language. */
+  /** Slug of the blog post about it. Links the two: the entry to the post once it is published, and the post to the demo. */
   post?: string;
   /** Screenshot at public/projects/<id>.webp. Shown as a 4:3 crop from the top. */
   screenshot?: { alt: Localized<string> };
