@@ -1,7 +1,7 @@
 ---
 title: "Why a slower AI chat can look better in your metrics"
 description: "Intercom slowed its support agent on purpose and its resolution rate went up. Why that number can mislead, and how to measure chat speed."
-date: 2026-12-28
+date: 2026-12-26
 tags: [performans, yapay-zeka]
 sources:
   - title: "Intercom, Pedro Tabacof: Slower Feels Smarter? Experimenting with AI Agent Latency (April 10, 2025)"

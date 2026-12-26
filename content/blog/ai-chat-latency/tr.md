@@ -1,7 +1,7 @@
 ---
 title: "Yapay zeka sohbetinde yavaş cevap neden daha iyi görünebilir"
 description: "Intercom destek ajanını bilerek yavaşlattı ve çözüm oranı yükseldi. Bu rakamın neden yanıltabileceği ve sohbet hızının nasıl ölçüleceği."
-date: 2026-12-28
+date: 2026-12-26
 tags: [performans, yapay-zeka]
 sources:
   - title: "Intercom, Pedro Tabacof: Slower Feels Smarter? Experimenting with AI Agent Latency (10 Nisan 2025)"
