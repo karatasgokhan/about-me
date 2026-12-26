@@ -46,6 +46,25 @@ export type Dictionary = {
     /** Shown while the project list is empty. */
     soon: string;
   };
+  blog: {
+    heading: string;
+    /** One line under the page title, and the page's meta description. */
+    intro: string;
+    /** Shown on the list page while there are no posts. */
+    empty: string;
+    all: string;
+    filter: string;
+    allTags: string;
+    /** {n} is replaced with whole minutes. */
+    readingTime: string;
+    updated: string;
+    draft: string;
+    toc: string;
+    sources: string;
+    more: string;
+    newer: string;
+    older: string;
+  };
   skills: {
     heading: string;
     /** What I have done on a real product, and where. */
@@ -130,6 +149,22 @@ const en: Dictionary = {
     source: "Source",
     live: "Live",
     soon: "I'm building a few projects in private repos. Details on each will be here soon.",
+  },
+  blog: {
+    heading: "Blog",
+    intro: "Notes on security, data breaches, GEO and web performance.",
+    empty: "The first post is on its way.",
+    all: "All posts",
+    filter: "Filter by topic",
+    allTags: "All",
+    readingTime: "{n} min read",
+    updated: "updated",
+    draft: "draft",
+    toc: "Contents",
+    sources: "Sources",
+    more: "More posts",
+    newer: "Newer",
+    older: "Older",
   },
   skills: {
     heading: "Skills",
@@ -231,6 +266,22 @@ const tr: Dictionary = {
     source: "Kaynak",
     live: "Canlı",
     soon: "Şu anda kapalı repolarda birkaç proje üzerinde çalışıyorum. Ayrıntılar yakında burada olacak.",
+  },
+  blog: {
+    heading: "Blog",
+    intro: "Güvenlik, veri ihlalleri, GEO ve web performansı üzerine notlar.",
+    empty: "İlk yazı yolda.",
+    all: "Tüm yazılar",
+    filter: "Konuya göre filtrele",
+    allTags: "Tümü",
+    readingTime: "{n} dk okuma",
+    updated: "güncellendi",
+    draft: "taslak",
+    toc: "İçindekiler",
+    sources: "Kaynaklar",
+    more: "Diğer yazılar",
+    newer: "Sonraki",
+    older: "Önceki",
   },
   skills: {
     heading: "Yetkinlikler",

@@ -2,10 +2,26 @@
 
 import { useEffect, useState } from "react";
 
-export type SectionLink = { id: string; label: string };
+export type SectionLink = {
+  id: string;
+  label: string;
+  /** Leads to another page instead of the section itself */
+  href?: string;
+  /** Indented, for second-level headings */
+  nested?: boolean;
+};
 
 /** In-page nav that marks the section currently in view. */
-export function SectionNav({ sections, label }: { sections: SectionLink[]; label: string }) {
+export function SectionNav({
+  sections,
+  label,
+  prose = false,
+}: {
+  sections: SectionLink[];
+  label: string;
+  /** Sentence-case labels, for headings of a post */
+  prose?: boolean;
+}) {
   const [active, setActive] = useState(sections[0]?.id);
 
   useEffect(() => {
@@ -46,14 +62,19 @@ export function SectionNav({ sections, label }: { sections: SectionLink[]; label
           return (
             <li key={section.id}>
               <a
-                href={`#${section.id}`}
+                href={section.href ?? `#${section.id}`}
                 aria-current={current ? "true" : undefined}
-                className={`nav-link flex items-center gap-4 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] transition-colors hover:text-ink ${
-                  current ? "text-ink" : "text-mute"
-                }`}
+                className={`nav-link flex items-center gap-4 transition-colors hover:text-ink ${
+                  prose ? "py-1.5 text-sm leading-snug" : "py-2.5 text-xs font-semibold uppercase tracking-[0.15em]"
+                } ${section.nested ? "pl-6" : ""} ${current ? "text-ink" : "text-mute"}`}
               >
                 <span aria-hidden="true" className="nav-line" />
                 {section.label}
+                {section.href && (
+                  <span aria-hidden="true" className="arrow -ml-2">
+                    ↗
+                  </span>
+                )}
               </a>
             </li>
           );

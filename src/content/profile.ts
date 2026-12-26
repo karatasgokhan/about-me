@@ -21,6 +21,9 @@ export const person = {
   },
 } as const;
 
+/** Home page sections in order. Each id is also its key in the dictionary. */
+export const homeSections = ["about", "career", "projects", "blog", "skills", "contact"] as const;
+
 export type EntryId = "bsc" | "gulenayva" | "msc" | "atez" | "vodafone";
 
 export type Entry = {

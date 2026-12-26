@@ -10,10 +10,20 @@ import { locales, type Locale } from "@/content/profile";
  * so a full page load is what lets the theme script in <head> run again.
  * A client-side transition would drop the chosen theme.
  */
-export function LanguageSwitch({ locale, label }: { locale: Locale; label: string }) {
+export function LanguageSwitch({
+  locale,
+  label,
+  paths,
+}: {
+  locale: Locale;
+  label: string;
+  /** Where each language leads. Defaults to the home pages. */
+  paths?: Record<Locale, string>;
+}) {
   function keepSection(event: MouseEvent<HTMLAnchorElement>, code: Locale) {
     const { hash } = window.location;
-    if (!hash || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    // Heading ids inside a post differ per language, so only the home page keeps its hash.
+    if (paths || !hash || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     window.location.assign(`/${code}${hash}`);
   }
@@ -26,7 +36,7 @@ export function LanguageSwitch({ locale, label }: { locale: Locale; label: strin
           return (
             <li key={code}>
               <a
-                href={`/${code}`}
+                href={paths?.[code] ?? `/${code}`}
                 hrefLang={code}
                 lang={code}
                 aria-current={active ? "page" : undefined}

@@ -52,6 +52,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
         ...Object.fromEntries(locales.map((code) => [code, `/${code}`])),
         "x-default": "/en",
       },
+      types: { "application/rss+xml": `/${locale}/blog/rss.xml` },
     },
     openGraph: {
       type: "profile",

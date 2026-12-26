@@ -1,6 +1,6 @@
 # about-me
 
-Single-page About site for Gökhan Karataş, in English (`/en`) and Turkish (`/tr`).
+About site and blog for Gökhan Karataş, in English (`/en`) and Turkish (`/tr`).
 
 Next.js 15 (App Router, statically generated), React 19, TypeScript, Tailwind CSS v4. Sticky identity column on the left, content on the right, light and dark themes. No UI or animation libraries.
 
@@ -30,8 +30,15 @@ yarn typecheck
 | `src/components/Projects.tsx` | Project entries: status, problem, architecture, stack |
 | `src/components/Skills.tsx` | What I have done, and where |
 | `src/components/Contact.tsx` | Contact links and footer |
+| `content/blog/<slug>/{tr,en}.md` | Blog posts. How to add one: `docs/blog-yayinlama.md` |
+| `src/lib/blog.ts` | Reads and validates posts; a bad post fails the build |
+| `src/lib/markdown.ts` | Markdown to HTML, with raw HTML disabled |
+| `src/content/tags.ts` | The allowed blog tags and their names |
+| `src/app/[locale]/blog/` | Post list, post pages, share images and RSS |
 | `src/app/globals.css` | Design tokens for both themes, link, nav and toggle styles |
 | `docs/design-references.md` | Notes on the reference sites and what was taken from each |
+
+Blog dependencies, all without dependencies of their own and none sent to the browser: `marked` (markdown), `highlight.js` (code colours), `yaml` (front matter), `image-size` (image dimensions, to avoid layout shift).
 
 Durations ("8 years") are computed at build time, so rebuild occasionally.
 
