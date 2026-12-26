@@ -56,8 +56,8 @@ export const projects: Project[] = [
     status: "live",
     title: { en: "Seen or not", tr: "Seen or not" },
     problem: {
-      en: "AI support chats often count a silent user as resolved, even one who left before the answer appeared. This small demo tries out an idea: silence counts as resolved only if the answer was seen on screen. It shows both rates side by side.",
-      tr: "Yapay zeka destek sohbetleri, sessiz kalan kullanıcının sorununu çoğu zaman çözülmüş sayıyor, kullanıcı cevap gelmeden çıkmış olsa bile. Bu küçük demo bir fikri deniyor: Sessizlik, ancak cevap ekranda görüldüyse çözüm sayılıyor. İki oranı yan yana gösteriyor.",
+      en: "AI support chats can count a silent user as resolved, even one who left before the answer appeared. This small demo tries out an idea: silence counts as resolved only if the answer was seen on screen. It shows both rates side by side.",
+      tr: "Yapay zeka destek sohbetlerinde sessiz kalan kullanıcının sorunu çözülmüş sayılabiliyor, kullanıcı cevap gelmeden çıkmış olsa bile. Bu küçük demo bir fikri deniyor: Sessizlik, ancak cevap ekranda görüldüyse çözüm sayılıyor. İki oranı yan yana gösteriyor.",
     },
     architecture: {
       en: [
