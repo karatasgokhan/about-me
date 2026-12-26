@@ -38,11 +38,15 @@ export type Dictionary = {
   };
   projects: {
     heading: string;
+    /** One line under the page title, and the page's meta description. */
+    intro: string;
+    all: string;
     status: Record<ProjectStatus, string>;
     /** Shown instead of links while a project is private */
     privateNote: string;
     source: string;
     live: string;
+    article: string;
     /** Shown while the project list is empty. */
     soon: string;
   };
@@ -144,10 +148,13 @@ const en: Dictionary = {
   },
   projects: {
     heading: "Projects",
+    intro: "Side projects, and small demos that try out ideas from the blog.",
+    all: "All projects",
     status: { building: "building", live: "live", internal: "internal" },
     privateNote: "private repo",
     source: "Source",
     live: "Live",
+    article: "Article",
     soon: "I'm building a few projects in private repos. Details on each will be here soon.",
   },
   blog: {
@@ -261,10 +268,13 @@ const tr: Dictionary = {
   },
   projects: {
     heading: "Projeler",
+    intro: "Kişisel projelerim ve blogdaki fikirleri denediğim küçük demolar.",
+    all: "Tüm projeler",
     status: { building: "geliştiriliyor", live: "yayında", internal: "kurum içi" },
     privateNote: "kapalı repo",
     source: "Kaynak",
     live: "Canlı",
+    article: "Yazı",
     soon: "Şu anda kapalı repolarda birkaç proje üzerinde çalışıyorum. Ayrıntılar yakında burada olacak.",
   },
   blog: {

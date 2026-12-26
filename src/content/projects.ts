@@ -17,39 +17,21 @@ export type Project = {
   stack: string[];
   repoUrl?: string;
   liveUrl?: string;
+  /** Slug of the blog post about it. The link shows once that post is published in the reader's language. */
+  post?: string;
+  /** Screenshot at public/projects/<id>.webp. Shown as a 4:3 crop from the top. */
+  screenshot?: { alt: Localized<string> };
 };
 
 /**
- * Shown in this order. While the list is empty the section shows a short
+ * Shown in this order on the projects page, public projects first; the home
+ * page shows the first three. While the list is empty both show a short
  * "coming soon" note instead.
  *
  * To open a project up later: set `visibility: "public"` and add `repoUrl`
  * and/or `liveUrl`. The "Source" and "Live" links appear on their own.
  */
 export const projects: Project[] = [
-  {
-    id: "a11y-seo-auditor",
-    visibility: "private",
-    status: "building",
-    title: { en: "AI A11y & SEO Auditor", tr: "AI A11y & SEO Auditor" },
-    problem: {
-      en: "Accessibility and SEO scanners list hundreds of findings but rarely say what to fix first, or how, in a given project. This one explains each finding and grounds the fix in the project's own docs.",
-      tr: "Erişilebilirlik ve SEO tarayıcıları yüzlerce bulgu listeliyor ama bir projede önce neyin, nasıl düzeltileceğini pek söylemiyor. Bu araç her bulguyu açıklıyor ve çözümü projenin kendi dokümanlarına dayandırıyor.",
-    },
-    architecture: {
-      en: [
-        "An SDK scans the live DOM with axe-core against WCAG 2.1 AA, alongside SEO checks.",
-        "A local LLM (Ollama) interprets the findings.",
-        "A RAG pipeline (Ollama embeddings, pgvector) grounds each suggestion in the project's docs.",
-      ],
-      tr: [
-        "Bir SDK, canlı DOM'u axe-core ile WCAG 2.1 AA'ya göre tarıyor; yanında SEO kontrolleri var.",
-        "Bulguları yerel bir LLM (Ollama) yorumluyor.",
-        "RAG pipeline'ı (Ollama embeddings, pgvector) her öneriyi projenin dokümanlarına dayandırıyor.",
-      ],
-    },
-    stack: ["Next.js", "Ollama", "pgvector", "axe-core", "RAG"],
-  },
   {
     id: "seen-or-not",
     visibility: "public",
@@ -73,6 +55,36 @@ export const projects: Project[] = [
     },
     stack: ["TypeScript", "Python", "FastAPI", "Vite", "Ollama"],
     repoUrl: "https://github.com/karatasgokhan/seen-or-not",
+    post: "ai-chat-latency",
+    screenshot: {
+      alt: {
+        en: "The demo page: a support chat on the left, and on the right the resolution rate counted the usual way (100%) and counting only answers that were seen (50%).",
+        tr: "Demo sayfası: solda destek sohbeti, sağda alışılmış yöntemle (%100) ve yalnızca görülen cevaplar sayılarak (%50) hesaplanan çözüm oranı.",
+      },
+    },
+  },
+  {
+    id: "a11y-seo-auditor",
+    visibility: "private",
+    status: "building",
+    title: { en: "AI A11y & SEO Auditor", tr: "AI A11y & SEO Auditor" },
+    problem: {
+      en: "Accessibility and SEO scanners list hundreds of findings but rarely say what to fix first, or how, in a given project. This one explains each finding and grounds the fix in the project's own docs.",
+      tr: "Erişilebilirlik ve SEO tarayıcıları yüzlerce bulgu listeliyor ama bir projede önce neyin, nasıl düzeltileceğini pek söylemiyor. Bu araç her bulguyu açıklıyor ve çözümü projenin kendi dokümanlarına dayandırıyor.",
+    },
+    architecture: {
+      en: [
+        "An SDK scans the live DOM with axe-core against WCAG 2.1 AA, alongside SEO checks.",
+        "A local LLM (Ollama) interprets the findings.",
+        "A RAG pipeline (Ollama embeddings, pgvector) grounds each suggestion in the project's docs.",
+      ],
+      tr: [
+        "Bir SDK, canlı DOM'u axe-core ile WCAG 2.1 AA'ya göre tarıyor; yanında SEO kontrolleri var.",
+        "Bulguları yerel bir LLM (Ollama) yorumluyor.",
+        "RAG pipeline'ı (Ollama embeddings, pgvector) her öneriyi projenin dokümanlarına dayandırıyor.",
+      ],
+    },
+    stack: ["Next.js", "Ollama", "pgvector", "axe-core", "RAG"],
   },
 ];
 

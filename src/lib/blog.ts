@@ -186,7 +186,7 @@ function checkInternalLink(href: string, from: Post, posts: Post[]): string | un
     if (!section && path === `/${locale}`) {
       return !hash || homeSections.some((id) => id === hash) ? undefined : `the home page has no section "${hash}"`;
     }
-    if (path === `/${locale}/blog` || path === `/${locale}/blog/rss.xml`) {
+    if ([`/${locale}/projects`, `/${locale}/blog`, `/${locale}/blog/rss.xml`].includes(path)) {
       return hash ? "this page has no headings to link to" : undefined;
     }
     const target = section === "blog" && rest.length === 0

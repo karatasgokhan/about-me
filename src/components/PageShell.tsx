@@ -4,15 +4,18 @@ import { person, type Locale } from "@/content/profile";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { ThemeToggle } from "./ThemeToggle";
 
-/** The home page's two columns for blog pages: a sticky intro on the left, content on the right. */
-export function BlogShell({
+/** The home page's two columns for the other pages: a sticky intro on the left, content on the right. */
+export function PageShell({
   locale,
+  rss = false,
   paths,
   intro,
   children,
   t,
 }: {
   locale: Locale;
+  /** Adds the feed link next to the blog link */
+  rss?: boolean;
   /** Where the language switch leads */
   paths: Record<Locale, string>;
   intro: ReactNode;
@@ -40,11 +43,13 @@ export function BlogShell({
                 {t.blog.heading}
               </a>
             </li>
-            <li>
-              <a href={`/${locale}/blog/rss.xml`} className="link">
-                RSS
-              </a>
-            </li>
+            {rss && (
+              <li>
+                <a href={`/${locale}/blog/rss.xml`} className="link">
+                  RSS
+                </a>
+              </li>
+            )}
           </ul>
           <div className="flex items-center gap-2">
             <LanguageSwitch locale={locale} label={t.masthead.language} paths={paths} />
