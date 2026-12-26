@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Instrument_Serif, JetBrains_Mono } from "next/font
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { getDictionary } from "@/content/dictionary";
+import { keepPlaceScript } from "@/lib/keepPlace";
 import { themeScript } from "@/lib/theme";
 import { isLocale, locales, person, siteUrl } from "@/content/profile";
 import "../globals.css";
@@ -80,7 +81,10 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <script dangerouslySetInnerHTML={{ __html: keepPlaceScript }} />
+      </body>
     </html>
   );
 }
