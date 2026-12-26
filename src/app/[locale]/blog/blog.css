@@ -29,7 +29,8 @@
 :root:has(input[name="tag"][value="guvenlik"]:checked) [data-tags]:not([data-tags~="guvenlik"]),
 :root:has(input[name="tag"][value="ihlal"]:checked) [data-tags]:not([data-tags~="ihlal"]),
 :root:has(input[name="tag"][value="geo"]:checked) [data-tags]:not([data-tags~="geo"]),
-:root:has(input[name="tag"][value="performans"]:checked) [data-tags]:not([data-tags~="performans"]) {
+:root:has(input[name="tag"][value="performans"]:checked) [data-tags]:not([data-tags~="performans"]),
+:root:has(input[name="tag"][value="yapay-zeka"]:checked) [data-tags]:not([data-tags~="yapay-zeka"]) {
   display: none;
 }
 

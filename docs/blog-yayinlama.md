@@ -22,7 +22,7 @@ public/blog/<slug>/           Görseller
 | `description` | evet | Liste, arama sonucu ve paylaşım metni. 1-2 cümle, yaklaşık 150 karakter. |
 | `date` | evet | `YYYY-MM-DD`. Yayın günü. İleri tarih yazıyı bekletmez, birleştirilince hemen yayınlanır. |
 | `updated` | hayır | `YYYY-MM-DD`. Yayındaki yazı anlamlı biçimde değişince ekle. `date`'ten önce olamaz. |
-| `tags` | evet | En az bir tane: `guvenlik`, `ihlal`, `geo`, `performans`. Başka etiket yok. İngilizce dosyada da aynen yazılır, ekrandaki adı site çevirir. |
+| `tags` | evet | En az bir tane: `guvenlik`, `ihlal`, `geo`, `performans`, `yapay-zeka`. Başka etiket yok. İngilizce dosyada da aynen yazılır, ekrandaki adı site çevirir. |
 | `sources` | evet | `title` ve `url` listesi. Sayfa sonunda "Kaynaklar" olarak çıkar. Kaynak yoksa `[]`. |
 | `draft` | evet | `true`: canlıda, sitemap'te ve RSS'te görünmez. `false`: birleştirilince yayına girer. |
 
@@ -100,7 +100,7 @@ yarn lint && yarn next typegen && yarn typecheck && yarn build
 
 ```
 Error: Blog content has 2 problem(s):
-  - content/blog/cerez-guvenligi/tr.md: invalid tag "web" (allowed: guvenlik, ihlal, geo, performans)
+  - content/blog/cerez-guvenligi/tr.md: invalid tag "web" (allowed: guvenlik, ihlal, geo, performans, yapay-zeka)
   - content/blog/cerez-guvenligi/tr.md: broken link "/tr/blog/olmayan": there is no such page
 ```
 
