@@ -152,7 +152,7 @@ const en: Dictionary = {
   },
   blog: {
     heading: "Blog",
-    intro: "Notes on security, data breaches, GEO and web performance.",
+    intro: "Notes on AI, security, data breaches, GEO and performance.",
     empty: "The first post is on its way.",
     all: "All posts",
     filter: "Filter by topic",
@@ -269,7 +269,7 @@ const tr: Dictionary = {
   },
   blog: {
     heading: "Blog",
-    intro: "Güvenlik, veri ihlalleri, GEO ve web performansı üzerine notlar.",
+    intro: "Yapay zeka, güvenlik, veri ihlalleri, GEO ve performans üzerine notlar.",
     empty: "İlk yazı yolda.",
     all: "Tüm yazılar",
     filter: "Konuya göre filtrele",
