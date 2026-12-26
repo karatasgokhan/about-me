@@ -119,6 +119,32 @@ a:focus-visible .arrow {
   transform: translate(0.12em, -0.12em);
 }
 
+/* A list entry's main link, stretched over the whole entry. The entry is the
+   nearest positioned ancestor; its other links need a higher z-index. On wide
+   screens the area matches the hover surface, which reaches past the text. */
+.entry-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 0.5rem;
+}
+
+@media (width >= 64rem) {
+  .entry-link::after {
+    inset: -1rem -1.25rem;
+  }
+}
+
+.entry-link:focus-visible {
+  outline: none;
+}
+
+.entry-link:focus-visible::after {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+}
+
 /* Dotted leader between a label and its value: "name ...... status" */
 .leader {
   flex: 1;
