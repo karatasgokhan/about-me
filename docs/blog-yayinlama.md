@@ -107,21 +107,22 @@ Error: Blog content has 2 problem(s):
 ## Pull request
 
 - Dal: güncel `main`'den `blog/<slug>`
-- Başlık: `Blog: <Türkçe yazı başlığı>`. Yazı yalnız İngilizceyse İngilizce başlık. Güncellemede `Blog güncelleme: <başlık>`.
+- Commit mesajları, pull request başlığı ve açıklaması İngilizce yazılır. "Generated with Claude" ya da `Co-Authored-By` gibi satırlar eklenmez.
+- Başlık: `Blog: <İngilizce yazı başlığı>`. Yazı yalnız Türkçeyse başlığı İngilizceye çevir. Güncellemede `Blog update: <başlık>`.
 - Bir pull request'te bir yazı olsun, yalnız `content/blog/<slug>/` ve `public/blog/<slug>/` değişsin.
 
 Açıklamaya bu listeyi koy:
 
 ```markdown
-- [ ] Slug, dal adı ve klasör adı aynı
-- [ ] `date` yayın günü, `draft: false`
-- [ ] İki dil aynı bilgiyi veriyor (ya da tek dil bilerek seçildi)
-- [ ] Her iddianın kaynağı `sources` içinde ve kaynaklar açılıp okundu
-- [ ] Secret, kişisel veri, işveren ya da müşteri bilgisi yok
-- [ ] Görsellerin açıklama metni ve kullanım hakkı var
-- [ ] `yarn dev` ile iki dilde, açık ve koyu temada bakıldı
-- [ ] `yarn build` hatasız
-- [ ] Gökhan'ın karar vermesi gereken noktalar aşağıda yazılı
+- [ ] Slug, branch name and folder name match
+- [ ] `date` is the publication day, `draft: false`
+- [ ] Both languages say the same thing (or one language was chosen on purpose)
+- [ ] Every claim has a source in `sources`, and each source was opened and read
+- [ ] No secrets, personal data, employer or client information
+- [ ] Images have alt text and usage rights
+- [ ] Checked with `yarn dev` in both languages, in light and dark themes
+- [ ] `yarn build` passes
+- [ ] Decisions Gökhan needs to make are listed below
 ```
 
 Pull request açılınca lint, typecheck ve build çalışır. Kırmızıysa düzelt ve aynı dala gönder.
