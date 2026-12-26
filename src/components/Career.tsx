@@ -10,23 +10,15 @@ export function Career({ locale, t }: { locale: Locale; t: Dictionary["career"] 
 
   return (
     <Section id="career" heading={t.heading}>
-      {/* Hovering one entry lifts it and dims the rest. */}
-      <ol className="group/list space-y-10">
+      <ol className="space-y-10">
         {rows.map((entry) => {
           const copy = t.entries[entry.id];
           return (
-            <li
-              key={entry.id}
-              className="group relative grid gap-x-6 gap-y-1 transition-opacity duration-300 sm:grid-cols-[8.5rem_minmax(0,1fr)] lg:group-hover/list:opacity-50 lg:hover:opacity-100!"
-            >
-              <span
-                aria-hidden="true"
-                className="absolute -inset-x-5 -inset-y-4 hidden rounded-lg transition-colors duration-300 lg:block lg:group-hover:bg-surface"
-              />
-              <p className="relative pt-[0.35em] font-mono text-xs text-mute">
+            <li key={entry.id} className="grid gap-x-6 gap-y-1 sm:grid-cols-[8.5rem_minmax(0,1fr)]">
+              <p className="pt-[0.35em] font-mono text-xs text-mute">
                 {formatPeriod(locale, entry.start, entry.end, entry.paused ? t.paused : t.ongoing, entry.yearsOnly)}
               </p>
-              <div className="relative">
+              <div>
                 <h3 className="font-medium leading-snug">
                   {copy.role}
                   {entry.end === null && !entry.paused && (
