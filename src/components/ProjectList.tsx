@@ -41,8 +41,8 @@ export function ProjectList({
         const articleUrl =
           project.post && getPost(locale, project.post) ? postPath(locale, project.post) : undefined;
         const links = [
-          { label: t.source, href: repoUrl },
           { label: t.live, href: liveUrl },
+          { label: t.source, href: repoUrl },
           { label: t.article, href: articleUrl },
         ].filter((link) => link.href);
         const mainUrl = detailed ? (articleUrl ?? repoUrl ?? liveUrl) : `/${locale}/projects#${project.id}`;

@@ -55,6 +55,7 @@ export const projects: Project[] = [
     },
     stack: ["TypeScript", "Python", "FastAPI", "Vite", "Ollama"],
     repoUrl: "https://github.com/karatasgokhan/seen-or-not",
+    liveUrl: "https://karatasgokhan.github.io/seen-or-not/",
     post: "ai-chat-latency",
     screenshot: {
       alt: {
