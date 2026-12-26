@@ -2,12 +2,14 @@ import { notFound } from "next/navigation";
 import { About } from "@/components/About";
 import { Career } from "@/components/Career";
 import { Contact } from "@/components/Contact";
+import { LatestPosts } from "@/components/LatestPosts";
 import { Projects } from "@/components/Projects";
 import { Sidebar } from "@/components/Sidebar";
 import { Skills } from "@/components/Skills";
 import { getDictionary } from "@/content/dictionary";
-import { careerStart, isLocale } from "@/content/profile";
+import { careerStart, homeSections, isLocale } from "@/content/profile";
 import { projects } from "@/content/projects";
+import { getPosts } from "@/lib/blog";
 import { toYM, wholeYearsBetween } from "@/lib/timeline";
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -19,13 +21,11 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const today = new Date();
   const years = wholeYearsBetween(careerStart, toYM(today));
 
-  const sections = [
-    { id: "about", label: t.about.heading },
-    { id: "career", label: t.career.heading },
-    { id: "projects", label: t.projects.heading },
-    { id: "skills", label: t.skills.heading },
-    { id: "contact", label: t.contact.heading },
-  ];
+  const sections = homeSections.map((id) => ({
+    id,
+    label: t[id].heading,
+    href: id === "blog" ? `/${locale}/blog` : undefined,
+  }));
 
   return (
     <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:flex lg:justify-between lg:gap-12">
@@ -41,6 +41,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <About years={years} t={t.about} />
           <Career locale={locale} t={t.career} />
           <Projects locale={locale} projects={projects} t={t.projects} />
+          <LatestPosts locale={locale} posts={getPosts(locale).slice(0, 3)} t={t.blog} />
           <Skills t={t.skills} />
         </main>
         <Contact year={today.getFullYear()} t={t.contact} />

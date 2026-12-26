@@ -34,6 +34,8 @@ export function Sidebar({
 }) {
   const { email, linkedin, github } = person.links;
   const links = [
+    // The section nav is hidden on small screens, so the blog link lives here instead.
+    { label: t.blog.heading, href: `/${locale}/blog`, className: "lg:hidden" },
     { label: t.contact.email, href: email && `mailto:${email}` },
     { label: "GitHub", href: github },
     { label: "LinkedIn", href: linkedin },
@@ -58,7 +60,7 @@ export function Sidebar({
       <div className="order-first mb-10 flex items-center justify-between gap-4 lg:order-none lg:mb-0">
         <ul className="flex flex-wrap gap-x-5 gap-y-1 text-[0.9375rem]">
           {links.map((link) => (
-            <li key={link.label}>
+            <li key={link.label} className={link.className}>
               <a href={link.href} className="link">
                 {link.label}{" "}
                 <span aria-hidden="true" className="arrow">

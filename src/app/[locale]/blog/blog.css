@@ -1,0 +1,169 @@
+/* Blog pages only: the tag filter, and typography for rendered markdown. */
+
+.tag-filter {
+  cursor: pointer;
+  border: 1px solid var(--color-rule);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  color: var(--color-mute);
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.tag-filter:hover {
+  color: var(--color-ink);
+}
+
+.tag-filter:has(:checked) {
+  border-color: var(--color-signal);
+  color: var(--color-accent);
+}
+
+.tag-filter:has(:focus-visible) {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+}
+
+/* One line per tag in src/content/tags.ts */
+:root:has(input[name="tag"][value="guvenlik"]:checked) [data-tags]:not([data-tags~="guvenlik"]),
+:root:has(input[name="tag"][value="ihlal"]:checked) [data-tags]:not([data-tags~="ihlal"]),
+:root:has(input[name="tag"][value="geo"]:checked) [data-tags]:not([data-tags~="geo"]),
+:root:has(input[name="tag"][value="performans"]:checked) [data-tags]:not([data-tags~="performans"]) {
+  display: none;
+}
+
+.post {
+  overflow-wrap: break-word;
+}
+
+.post > * + * {
+  margin-top: 1.25rem;
+}
+
+.post :is(h2, h3, h4) {
+  font-weight: 600;
+  line-height: 1.25;
+  scroll-margin-top: 6rem;
+}
+
+.post h2 {
+  margin-top: 3rem;
+  font-size: 1.5rem;
+  letter-spacing: -0.015em;
+}
+
+.post h3 {
+  margin-top: 2.25rem;
+  font-size: 1.1875rem;
+}
+
+.post > :first-child {
+  margin-top: 0;
+}
+
+.post a {
+  text-decoration: underline;
+  text-decoration-color: var(--color-mute);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.24s;
+}
+
+.post a:is(:hover, :focus-visible) {
+  text-decoration-color: var(--color-signal);
+}
+
+.post :is(ul, ol) {
+  padding-left: 1.35rem;
+}
+
+.post ul {
+  list-style: "–  ";
+}
+
+.post ol {
+  list-style: decimal;
+}
+
+.post li + li,
+.post li > :is(ul, ol) {
+  margin-top: 0.4rem;
+}
+
+.post li::marker {
+  color: var(--color-accent);
+}
+
+.post blockquote {
+  border-left: 2px solid var(--color-signal);
+  padding-left: 1.25rem;
+  color: var(--color-mute);
+}
+
+.post hr {
+  margin-block: 2.5rem;
+  border-color: var(--color-rule);
+}
+
+.post img {
+  height: auto;
+  max-width: 100%;
+  border-radius: 0.75rem;
+  box-shadow: 0 0 0 1px var(--color-rule);
+}
+
+.post table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.post :is(th, td) {
+  border-bottom: 1px solid var(--color-rule);
+  padding: 0.5rem 1.25rem 0.5rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.post code {
+  border-radius: 0.25rem;
+  background: var(--color-surface);
+  padding: 0.1em 0.35em;
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+}
+
+.post pre {
+  overflow-x: auto;
+  border: 1px solid var(--color-rule);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  padding: 1rem 1.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+
+.post pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* highlight.js classes on the site's own tokens, so both themes work. */
+.post :is(.hljs-comment, .hljs-quote, .hljs-meta) {
+  color: var(--color-mute);
+}
+
+.post :is(.hljs-keyword, .hljs-selector-tag, .hljs-tag, .hljs-name, .hljs-deletion) {
+  color: var(--color-accent);
+}
+
+.post :is(.hljs-string, .hljs-regexp, .hljs-addition, .hljs-number, .hljs-literal) {
+  color: var(--color-plus);
+}
+
+.post :is(.hljs-title, .hljs-attr, .hljs-section, .hljs-selector-class, .hljs-selector-id) {
+  font-weight: 600;
+}
