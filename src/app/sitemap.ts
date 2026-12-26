@@ -10,6 +10,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     alternates: { languages },
   }));
 
+  const projectLanguages = Object.fromEntries(locales.map((code) => [code, `${siteUrl}/${code}/projects`]));
+  const projects = locales.map((locale) => ({
+    url: `${siteUrl}/${locale}/projects`,
+    alternates: { languages: projectLanguages },
+  }));
+
   const blog = locales.flatMap((locale) => {
     const posts = getPublishedPosts(locale);
     if (posts.length === 0) return [];
@@ -26,5 +32,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ];
   });
 
-  return [...home, ...blog];
+  return [...home, ...projects, ...blog];
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BlogShell } from "@/components/BlogShell";
+import { PageShell } from "@/components/PageShell";
 import { PostList } from "@/components/PostList";
 import { getDictionary } from "@/content/dictionary";
 import { isLocale, person } from "@/content/profile";
@@ -77,7 +77,7 @@ export default async function BlogPage({ params }: { params: Params }) {
   );
 
   return (
-    <BlogShell locale={locale} paths={paths} intro={intro} t={t}>
+    <PageShell locale={locale} rss paths={paths} intro={intro} t={t}>
       {posts.length > 0 ? (
         <PostList locale={locale} posts={posts} heading="h2" t={t.blog} />
       ) : (
@@ -86,6 +86,6 @@ export default async function BlogPage({ params }: { params: Params }) {
           {t.blog.empty}
         </p>
       )}
-    </BlogShell>
+    </PageShell>
   );
 }

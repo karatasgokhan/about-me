@@ -40,7 +40,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         <main id="main">
           <About years={years} t={t.about} />
           <Career locale={locale} t={t.career} />
-          <Projects locale={locale} projects={projects} t={t.projects} />
+          <Projects locale={locale} projects={projects.slice(0, 3)} t={t.projects} />
           <LatestPosts locale={locale} posts={getPosts(locale).slice(0, 3)} t={t.blog} />
           <Skills t={t.skills} />
         </main>
