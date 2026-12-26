@@ -50,6 +50,30 @@ export const projects: Project[] = [
     },
     stack: ["Next.js", "Ollama", "pgvector", "axe-core", "RAG"],
   },
+  {
+    id: "seen-or-not",
+    visibility: "public",
+    status: "live",
+    title: { en: "Seen or not", tr: "Seen or not" },
+    problem: {
+      en: "AI support chats can count a silent user as resolved, even one who left before the answer appeared. This small demo tries out an idea: silence counts as resolved only if the answer was seen on screen. It shows both rates side by side.",
+      tr: "Yapay zeka destek sohbetlerinde sessiz kalan kullanıcının sorunu çözülmüş sayılabiliyor, kullanıcı cevap gelmeden çıkmış olsa bile. Bu küçük demo bir fikri deniyor: Sessizlik, ancak cevap ekranda görüldüyse çözüm sayılıyor. İki oranı yan yana gösteriyor.",
+    },
+    architecture: {
+      en: [
+        "The browser side (TypeScript) checks whether the page and the answer were visible, and whether the whole answer stayed on screen long enough to read.",
+        "An optional Python server (FastAPI) streams the answers and keeps only timings and outcomes, never the message text.",
+        "The answers are prepared texts by default. With the server running, a local Ollama model can write them.",
+      ],
+      tr: [
+        "Tarayıcı tarafı (TypeScript), sayfanın ve cevabın görünür olup olmadığına ve cevabın tamamının okunacak kadar ekranda kalıp kalmadığına bakıyor.",
+        "İsteğe bağlı Python sunucusu (FastAPI) cevapları parça parça gönderiyor; mesaj metnini değil, yalnızca süreleri ve sonucu tutuyor.",
+        "Cevaplar varsayılan olarak hazır metinler. Sunucu çalışırken bunları yerel bir Ollama modeli de yazabiliyor.",
+      ],
+    },
+    stack: ["TypeScript", "Python", "FastAPI", "Vite", "Ollama"],
+    repoUrl: "https://github.com/karatasgokhan/seen-or-not",
+  },
 ];
 
 export const projectLinks = (project: Project) =>
