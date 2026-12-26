@@ -6,7 +6,7 @@ tags: [performans, yapay-zeka]
 sources:
   - title: "Intercom, Pedro Tabacof: Slower Feels Smarter? Experimenting with AI Agent Latency (10 Nisan 2025)"
     url: https://fin.ai/research/does-slower-seem-smarter-rethinking-latency-in-ai-agents
-  - title: "Felicia Tan, Oded Nov: The Impact of Response Latency and Task Type on Human-LLM Interaction and Perception (CHI 2026)"
+  - title: "Felicia Fang-Yi Tan, Moritz A. Messerschmidt, Wen Yin, Oded Nov: The Impact of Response Latency and Task Type on Human-LLM Interaction and Perception (CHI 2026)"
     url: https://arxiv.org/abs/2604.06183
   - title: "Zihan Chen, Di Zhu, Lei Nico Zheng: Worth the Wait? How Response Time and Streaming Shape Judgments of Generative AI Answers and Chatbot Engagement (Kasım 2026, ön baskı)"
     url: https://arxiv.org/abs/2611.33050
@@ -33,7 +33,7 @@ Intercom bu sonuca bakıp Fin’i yavaşlatmadı. Yazılarında hâlâ hızlı b
 
 ## Beklemenin algıya etkisi gerçek ama küçük
 
-New York Üniversitesi’nden Felicia Tan ve Oded Nov’un CHI 2026’da yayımlanan çalışması konuya daha kontrollü bakıyor. 240 kişi GPT-4o ile yazı ve danışma görevleri yaptı, ilk kelime 2, 9 ya da 20 saniyede geldi. 2 saniyede gelen cevaplar, diğer iki gruba göre daha az düşünülmüş bulundu. Faydalılık puanında 9 saniye 2 saniyeyi geçti, 20 saniye ise anlamlı bir fark yaratmadı. İnsanların kaç mesaj yazdığı ya da cevabı kopyalayıp kopyalamadığı da bekleme süresine göre değişmedi.
+New York Üniversitesi’nden Felicia Tan ve üç araştırmacının CHI 2026’da yayımlanan çalışması konuya daha kontrollü bakıyor. 240 kişi GPT-4o ile yazı ve danışma görevleri yaptı, ilk kelime 2, 9 ya da 20 saniyede geldi. 2 saniyede gelen cevaplar, diğer iki gruba göre daha az düşünülmüş bulundu. Faydalılık puanında 9 saniye 2 saniyeyi geçti, 20 saniye ise anlamlı bir fark yaratmadı. İnsanların kaç mesaj yazdığı ya da cevabı kopyalayıp kopyalamadığı da bekleme süresine göre değişmedi.
 
 Gerçek kullanım verisi daha az iyimser. Kasım 2026’da arXiv’e konan, henüz hakemden geçtiğini görmediğim bir çalışma, Fransa’daki compar:IA platformundan 324 bin sohbeti inceledi. Akarak gelen cevaplarda yavaşlığın oylara ölçülebilir bir katkısı çıkmadı. İlk cevap yavaşladıkça ikinci soruyu soranların oranı ise düştü.
 

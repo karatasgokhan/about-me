@@ -6,7 +6,7 @@ tags: [performans, yapay-zeka]
 sources:
   - title: "Intercom, Pedro Tabacof: Slower Feels Smarter? Experimenting with AI Agent Latency (April 10, 2025)"
     url: https://fin.ai/research/does-slower-seem-smarter-rethinking-latency-in-ai-agents
-  - title: "Felicia Tan, Oded Nov: The Impact of Response Latency and Task Type on Human-LLM Interaction and Perception (CHI 2026)"
+  - title: "Felicia Fang-Yi Tan, Moritz A. Messerschmidt, Wen Yin, Oded Nov: The Impact of Response Latency and Task Type on Human-LLM Interaction and Perception (CHI 2026)"
     url: https://arxiv.org/abs/2604.06183
   - title: "Zihan Chen, Di Zhu, Lei Nico Zheng: Worth the Wait? How Response Time and Streaming Shape Judgments of Generative AI Answers and Chatbot Engagement (November 2026, preprint)"
     url: https://arxiv.org/abs/2611.33050
@@ -33,7 +33,7 @@ Intercom did not slow Fin down after seeing this. They write that they still wan
 
 ## Waiting does change perception, a little
 
-A CHI 2026 study by Felicia Tan and Oded Nov at New York University looks at the question under more controlled conditions. 240 people did writing and advice tasks with GPT-4o, and the first words arrived after 2, 9 or 20 seconds. Answers that came after 2 seconds were rated less thoughtful than in the other two groups. On usefulness, 9 seconds beat 2 seconds, while 20 seconds made no significant difference. How many messages people wrote, or whether they copied the answer, did not depend on the wait.
+A CHI 2026 study by Felicia Tan at New York University and three co-authors looks at the question under more controlled conditions. 240 people did writing and advice tasks with GPT-4o, and the first words arrived after 2, 9 or 20 seconds. Answers that came after 2 seconds were rated less thoughtful than in the other two groups. On usefulness, 9 seconds beat 2 seconds, while 20 seconds made no significant difference. How many messages people wrote, or whether they copied the answer, did not depend on the wait.
 
 Data from real use is less flattering. A paper posted to arXiv in November 2026, which I have not seen in a peer-reviewed venue, looked at 324,000 conversations from the French platform compar:IA. For streamed answers, slowness brought no measurable gain in votes. As the first answer got slower, fewer people asked a second question.
 
