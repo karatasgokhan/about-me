@@ -33,6 +33,38 @@ export type Project = {
  */
 export const projects: Project[] = [
   {
+    id: "how-many-more",
+    visibility: "public",
+    status: "live",
+    title: { en: "How many more", tr: "How many more" },
+    problem: {
+      en: "An internal AI assistant is often opened to more people by date or usage rate, even when nobody has time to look into its wrong answers. This small demo tries out an idea: it works out the size of the next group from how many wrong answers the team can look into and reply to in a week.",
+      tr: "Kurum içi yapay zeka asistanları çoğu zaman takvime ya da kullanım oranına bakılarak daha çok kişiye açılıyor, yanlış cevaplara bakacak zaman olmasa bile. Bu küçük demo bir fikri deniyor: Sonraki grubun büyüklüğünü, ekibin haftada kaç yanlış cevabı inceleyip dönüş yapabildiğinden hesaplıyor.",
+    },
+    architecture: {
+      en: [
+        "A SQL query (SQLite) counts one week of answers, reports and randomly read samples, and calculates the limit.",
+        "Python decides whether that number can be used. A week without reports does not count as permission to grow.",
+        "The page runs the same Python and SQL in the browser with Pyodide, so there is no server and nothing typed leaves the page. The sample data is fictional.",
+      ],
+      tr: [
+        "Bir SQL sorgusu (SQLite) bir haftanın cevaplarını, bildirimlerini ve rastgele okunan örneklerini sayıp sınırı hesaplıyor.",
+        "Bu sayının kullanılıp kullanılamayacağına Python karar veriyor. Bildirim gelmeyen hafta, büyüme izni sayılmıyor.",
+        "Sayfa aynı Python ve SQL kodunu Pyodide ile tarayıcıda çalıştırıyor; sunucu yok ve yazılan sayılar sayfadan çıkmıyor. Örnek veriler kurgu.",
+      ],
+    },
+    stack: ["Python", "SQL", "SQLite", "Pyodide"],
+    repoUrl: "https://github.com/karatasgokhan/how-many-more",
+    liveUrl: "https://karatasgokhan.github.io/how-many-more/",
+    post: "enterprise-ai-trust",
+    screenshot: {
+      alt: {
+        en: "The calculator page: the numbers of a fictional week on the left, and on the right the largest group the team can look after, 52 people, with a note that reports alone would have allowed 280.",
+        tr: "Hesaplayıcı sayfası: solda kurgu bir haftanın sayıları, sağda ekibin ilgilenebileceği en büyük grup olan 52 kişi ve yalnız bildirimlere bakılsaydı 280 kişiye izin verileceği notu.",
+      },
+    },
+  },
+  {
     id: "seen-or-not",
     visibility: "public",
     status: "live",
