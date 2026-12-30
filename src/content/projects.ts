@@ -38,8 +38,8 @@ export const projects: Project[] = [
     status: "live",
     title: { en: "How many more", tr: "How many more" },
     problem: {
-      en: "An internal AI assistant is often opened to more people by date or usage rate, even when nobody has time to look into its wrong answers. This small demo tries out an idea: it works out the size of the next group from how many wrong answers the team can look into and reply to in a week.",
-      tr: "Kurum içi yapay zeka asistanları çoğu zaman takvime ya da kullanım oranına bakılarak daha çok kişiye açılıyor, yanlış cevaplara bakacak zaman olmasa bile. Bu küçük demo bir fikri deniyor: Sonraki grubun büyüklüğünü, ekibin haftada kaç yanlış cevabı inceleyip dönüş yapabildiğinden hesaplıyor.",
+      en: "An internal AI assistant can be opened to more people by date or usage rate, even when nobody has time to look into its wrong answers. This small demo tries out an idea: it works out the size of the next group from how many wrong answers the team can look into and reply to in a week.",
+      tr: "Kurum içi bir yapay zeka asistanı takvime ya da kullanım oranına bakılarak daha çok kişiye açılabiliyor, yanlış cevaplara bakacak zaman olmasa bile. Bu küçük demo bir fikri deniyor: Sonraki grubun büyüklüğünü, ekibin haftada kaç yanlış cevabı inceleyip dönüş yapabildiğinden hesaplıyor.",
     },
     architecture: {
       en: [
